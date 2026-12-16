@@ -67,6 +67,9 @@ a { color: var(--orchid); text-underline-offset: 3px; }
   background: var(--deep);
   -webkit-background-clip: text;
   background-clip: text;
+  /* Slanted letters lean past the end of each line, so every line gets the padding. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .lede {
