@@ -1,37 +1,39 @@
 <!DOCTYPE html>
-<html>
+<html lang='en'>
   <head>
     <meta charset='utf-8'>
-    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <title>Super Coloring Page Maker!</title>
-    <link rel='stylesheet' href='/css/main.css'>
-    <link rel='stylesheet' href='/css/coloring.css'>
+    <link rel='preconnect' href='https://fonts.googleapis.com'>
+    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+    <link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,600&display=swap'>
+    <link rel='stylesheet' href='/css/base.css'>
+    <link rel='stylesheet' href='/css/canvas.css'>
+    <link rel='stylesheet' href='/css/pages.css'>
     <script type='module' src='/lib/gallery.js'></script>
   </head>
   <body>
-
     <!--  --== NAV ==-- -->
-    <section id='nav'>
-      <a href='/' id='logo'>
-        <img src='images/super-heckin-logo.png'>
+    <header class='site-header'>
+      <a href='/' class='logo'>
+        <img src='/images/super-heckin-logo.png' alt='Super Coloring Page Maker!' width='1462' height='592'>
       </a>
-      <nav id='nav-buttons'>
-        <a href='/' class='nav-button'>Make Your Own!</a>
-        <a href='/about' class='nav-button'>About</a>
+      <nav class='site-nav'>
+        <a href='/'>Make Your Own!</a>
+        <a href='/gallery' aria-current="page">Gallery</a>
+        <a href='/about'>About</a>
       </nav>
-    </section>
+    </header>
 
-  <!-- --== GRID ==-- -->
-  <section class='section'>
-    <div class='container has-text-centered'>
-      <h2 class='title'>Community Gallery</h2>
-      <h5 class="subtitle">Most recent submissions are at the end!</h5>
-      <div class='container has-text-centered' id='gallery-grid'>
-        <!-- -= Artwork Spawn Point =- -->
-      </div>
-    </div>
-  </section>
+    <main class='page centered'>
+      <h1 class='headline'>Community <em>Gallery</em></h1>
+      <p class='lede'>Most recent submissions are at the end!</p>
+      <div id='gallery-grid'><!-- -= Artwork Spawn Point =- --></div>
+      <a href='/' class='btn btn-wash'>Make Your Own!</a>
+    </main>
 
+    <footer class='site-footer'>
+      <a href='https://www.instagram.com/nikitamadora/'>@nikitamadora</a>
+    </footer>
   </body>
 </html>
