@@ -82,4 +82,5 @@ const addToCollection = () => {
   }
 };
 
-collectionButton.addEventListener('click', addToCollection);
+// The public site has no gallery, so it has no button either.
+collectionButton?.addEventListener('click', addToCollection);

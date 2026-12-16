@@ -13,6 +13,7 @@
     "start": "nodemon server.js",
     "local": "node local.mjs",
     "build": "cd _javascript && cp main.js view.js gallery.js artboard.js paint-tools.js regions.js ../dist/lib/",
+    "build:site": "npm run build && node build-site.mjs",
     "test": "node --test"
   },
   "repository": {

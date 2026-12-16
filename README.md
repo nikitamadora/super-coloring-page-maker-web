@@ -5,7 +5,7 @@
 
 ### APPLICATION WEBSITE
 
-http://www.supercoloringpagemaker.com/
+https://nikitamadora.github.io/super-coloring-page-maker-web/
 
 ### INSTALLATION
 
@@ -19,6 +19,9 @@ http://www.supercoloringpagemaker.com/
     To run it on your own computer with no database: npm run local
     After changing anything in _javascript: npm run build
     To check the region finder: npm test
+
+    The live site is plain files with no server and no gallery. npm run build:site
+    writes them to site/, and the gh-pages branch holds what is live.
 
 <hr>
 
