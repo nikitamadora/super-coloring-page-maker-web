@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang='en'>
+  <head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Super Coloring Page Maker!</title>
+    <link rel='preconnect' href='https://fonts.googleapis.com'>
+    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+    <link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,600&display=swap'>
+    <link rel='stylesheet' href='./css/base.css'>
+    <link rel='stylesheet' href='./css/canvas.css'>
+    <link rel='stylesheet' href='./css/maker.css'>
+    <script type='module' src='./lib/main.js'></script>
+    <script defer src='./lib/popop.js'></script>
+  </head>
+  <body>
+    <!--  --== NAV ==-- -->
+    <header class='site-header'>
+      <a href='./' class='logo'>
+        <img src='./images/super-heckin-logo.png' alt='Super Coloring Page Maker!' width='1462' height='592'>
+      </a>
+      <nav class='site-nav'>
+        <a href='./' aria-current="page">Make Your Own!</a>
+        <a href='./about/'>About</a>
+        <button type='button' class='popop-open-btn' data-modal-id='modal-1'>Help?</button>
+      </nav>
+    </header>
+
+    <main class='sky'>
+      <div class='studio'>
+
+        <!-- --== SHAPES ==-- -->
+        <section class='panel shapes'>
+          <h2>Shapes</h2>
+          <form id='canvas-form'>
+            <div class='count'>
+              <label class='question' for='num-shapes'>How many shapes would you like?</label>
+              <input id='num-shapes' type='number' name='numShapes' min='1' max='10000' value='25'>
+            </div>
+            <fieldset class='shape-picker'>
+              <legend>Pick A Shape!</legend>
+            <label class='shape-option'>
+              <input id='rectangleOpt' type='radio' name='shape' value='rectangle'>
+              <svg class='icon' viewBox='0 0 24 24' aria-hidden='true'><rect x='2.5' y='6.5' width='19' height='11' rx='.5'/></svg>
+              <span>Rectangles</span>
+            </label>
+            <label class='shape-option'>
+              <input id='squareOpt' type='radio' name='shape' value='square' checked>
+              <svg class='icon' viewBox='0 0 24 24' aria-hidden='true'><rect x='4.5' y='4.5' width='15' height='15' rx='.5'/></svg>
+              <span>Squares</span>
+            </label>
+            <label class='shape-option'>
+              <input id='ovalOpt' type='radio' name='shape' value='oval'>
+              <svg class='icon' viewBox='0 0 24 24' aria-hidden='true'><ellipse cx='12' cy='12' rx='9.5' ry='6'/></svg>
+              <span>Ovals</span>
+            </label>
+            <label class='shape-option'>
+              <input id='circleOpt' type='radio' name='shape' value='circle'>
+              <svg class='icon' viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='8'/></svg>
+              <span>Circles</span>
+            </label>
+            </fieldset>
+            <button id='create-btn' class='btn btn-wash' type='submit'>Create!</button>
+          </form>
+        </section>
+
+        <!-- --== CANVAS ==-- -->
+        <div class='canvas'>
+          <!-- Wonderful Shapes Render Here! -->
+        </div>
+
+        <!-- --== COLORS ==-- -->
+        <section class='panel colors'>
+          <h2>Colors</h2>
+          <div id='swatches'>
+            <!-- Color Swatches Render Here! -->
+          </div>
+          <label class='any-color'>
+            <span id='current-color'></span>
+            <span>Any color</span>
+            <input id='custom-color' type='color'>
+          </label>
+          <div class='tools'>
+          <button type='button' class='tool' data-tool='fill'>
+            <svg class='icon' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 20l1.2-4.6L15.6 5a1.8 1.8 0 0 1 2.6 0l.8.8a1.8 1.8 0 0 1 0 2.6L8.6 18.8z'/><path d='M13 7.6l3.4 3.4M5.2 15.4l3.4 3.4'/></svg>
+            <span>Fill</span>
+          </button>
+          <button type='button' class='tool' data-tool='pick'>
+            <svg class='icon' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 20l.8-3.4 7.8-7.8 2.6 2.6-7.8 7.8z'/><path d='M11 7.2l5.8 5.8M13.4 9.6l3.4-3.8a2 2 0 0 1 2.9 2.8L15.6 12'/></svg>
+            <span>Pick up</span>
+          </button>
+          <button type='button' class='tool' data-tool='erase'>
+            <svg class='icon' viewBox='0 0 24 24' aria-hidden='true'><path d='M9 19.5l-4.8-4.8a1.5 1.5 0 0 1 0-2.1l8.2-8.2a1.5 1.5 0 0 1 2.1 0l5.1 5.1a1.5 1.5 0 0 1 0 2.1l-7.9 7.9zM8.4 8.4l7.2 7.2M9 19.5h11'/></svg>
+            <span>Erase</span>
+          </button>
+          </div>
+        </section>
+
+        <!-- --== UNDER THE CANVAS ==-- -->
+        <div class='actions'>
+          <button type='button' class='btn' id='undo-btn'>Undo</button>
+          <button type='button' class='btn' id='redo-btn'>Redo</button>
+          <button type='button' class='btn' id='clear-button'>Clear Canvas</button>
+          <button type='button' class='btn btn-night' id='print-btn'>Print!</button>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- --== HELP MODAL ==- -->
+    <div class='popop-modal' id='modal-1' role='dialog' aria-labelledby='help-title'>
+      <h1 class='headline' id='help-title'>How to <em>Use</em></h1>
+      <p>
+        Use the controls to add your choice of shapes to the canvas. Once you have a design that you like, you can:
+      </p>
+      <ul>
+        <li><strong>Pick a color</strong>, then click any space to fill it in</li>
+        <li><strong>Create more shapes</strong> to add a new layer of lines on top, and color the new spaces</li>
+        <li><strong>Print</strong> a real life hard copy to color in</li>
+        <li>Take a <strong>screenshot</strong> and color it in your favorite tablet program (I recommend Procreate on the iPad!)</li>
+      </ul>
+      <p>Enjoy!</p>
+      <button type='button' class='popop-close-btn btn btn-night'>Close</button>
+    </div>
+
+    <footer class='site-footer'>
+      <a href='https://www.instagram.com/nikitamadora/'>@nikitamadora</a>
+    </footer>
+  </body>
+</html>

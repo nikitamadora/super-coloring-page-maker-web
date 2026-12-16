@@ -1,0 +1,254 @@
+/* The maker page: shapes on the left, canvas in the middle, colors on the right. */
+
+.studio {
+  --canvas-height: clamp(560px, 100dvh - 270px, 750px);
+  --swatch: clamp(34px, 5dvh, 46px);
+  display: grid;
+  grid-template:
+    'shapes canvas colors' auto
+    'actions actions actions' auto
+    / 264px calc(var(--canvas-height) * 5 / 6) 264px;
+  gap: var(--gutter);
+  justify-content: center;
+  padding: var(--gutter) var(--gutter) var(--space-md);
+}
+
+.canvas { grid-area: canvas; align-self: start; }
+.shapes { grid-area: shapes; }
+.colors { grid-area: colors; }
+.actions { grid-area: actions; }
+
+/* ------------------------------------ THE TWO PANELS */
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--gutter);
+  text-align: center;
+  background: var(--white);
+  border-radius: var(--radius-card);
+}
+
+.panel h2,
+.panel legend,
+.panel .question {
+  margin: 0;
+  padding: 0;
+  font: 400 1.25rem/1.2 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.panel h2 { font-size: 1.625rem; }
+
+/* ------------------------------------ SHAPES */
+.shapes form { display: contents; }
+
+.count { display: grid; gap: var(--space-sm); justify-items: center; }
+
+.count input {
+  width: 110px;
+  height: 46px;
+  color: var(--night);
+  font: 500 1.125rem/1 var(--font-body);
+  text-align: center;
+  background: var(--white);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+}
+
+.shape-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xs);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.shape-picker legend { width: 100%; margin-bottom: var(--space-sm); }
+
+.shape-option {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  align-content: center;
+  min-height: clamp(84px, 11dvh, 116px);
+  font-size: 0.9rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+}
+
+.shape-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.shape-option .icon { width: 32px; height: 32px; }
+.shape-option:hover { border-color: var(--orchid); }
+.shape-option:has(:checked) { background: var(--orchid-tint); border-color: var(--orchid); }
+.shape-option:has(:focus-visible) { outline: 3px solid var(--orchid); outline-offset: 3px; }
+
+#create-btn { width: 100%; min-height: 54px; font-size: 1.125rem; }
+
+/* ------------------------------------ COLORS */
+#swatches {
+  display: grid;
+  grid-template-columns: repeat(4, var(--swatch));
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.swatch {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.35s var(--spring);
+}
+
+.swatch:hover { transform: scale(1.14); }
+.swatch[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--white), 0 0 0 4.5px var(--night); }
+
+.any-color {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 46px;
+  font-size: 1rem;
+  font-weight: 500;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+}
+
+.any-color:hover { border-color: var(--orchid); }
+.any-color:focus-within { outline: 3px solid var(--orchid); outline-offset: 3px; }
+
+#current-color {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+/* The browser's own color box covers the whole label but stays invisible. */
+#custom-color {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xs);
+}
+
+.tool {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 10px 2px 8px;
+  color: var(--night);
+  font: 500 0.875rem/1.2 var(--font-body);
+  background: none;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+.tool:hover { border-color: var(--line); }
+.tool[aria-pressed='true'] { background: var(--orchid-tint); border-color: var(--orchid); }
+
+/* ------------------------------------ UNDER THE CANVAS */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
+}
+
+.actions .btn:not(.btn-night) { border-color: transparent; }
+
+/* ------------------------------------ HELP */
+.popop-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: min(560px, 100% - 32px);
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 32px;
+  overflow: auto;
+  visibility: hidden;
+  background: var(--white);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lift), 0 0 0 100vmax rgba(29, 30, 34, 0.5);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.popop-modal.popop-show { visibility: visible; opacity: 1; }
+.popop-modal ul { padding-left: 1.2em; }
+.popop-modal li { margin-bottom: var(--space-xs); }
+
+/* ------------------------------------ TABLETS: shapes run across the top */
+@media (max-width: 1100px) {
+  .studio {
+    grid-template:
+      'shapes shapes' auto
+      'canvas colors' auto
+      'actions actions' auto
+      / minmax(0, 625px) 264px;
+  }
+
+  .shapes { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; }
+  .shapes h2 { display: none; }
+  .shape-picker { flex: 1 1 320px; grid-template-columns: repeat(4, 1fr); }
+  .count { flex: 0 1 180px; }
+  #create-btn { flex: 0 0 160px; width: auto; }
+}
+
+/* ------------------------------------ PHONES: one column */
+@media (max-width: 700px) {
+  .studio {
+    grid-template:
+      'shapes' auto
+      'canvas' auto
+      'colors' auto
+      'actions' auto
+      / minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .shapes { gap: 16px; }
+  .count { flex-basis: 100%; }
+  .shape-picker { flex-basis: 100%; }
+  #create-btn { flex-basis: 100%; }
+  .shape-option { min-height: 84px; font-size: 0.8125rem; }
+  #swatches { grid-template-columns: repeat(6, 38px); }
+}
+
+@media print {
+  .panel,
+  .actions,
+  .popop-modal { display: none; }
+  .studio { display: block; padding: 0; }
+}
