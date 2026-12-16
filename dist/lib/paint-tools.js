@@ -8,6 +8,20 @@ const PALETTE = [
   '#8a5a3c', '#d9b48f', '#9a9aa5', '#22222a',
 ];
 
+// A crayon in the chosen color. Its tip, at the bottom left, is the point that clicks.
+const crayonCursor = (hex) => {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'>
+    <g transform='translate(2 30) rotate(45)' stroke='#22222a' stroke-width='1.3' stroke-linejoin='round'>
+      <path d='M-1.5 -1 L1.5 -1 L5 -9 V-34 H-5 V-9 Z' fill='#fff' stroke='#fff' stroke-width='3.5'/>
+      <path d='M-1.5 -1 L1.5 -1 L4 -9 L-4 -9 Z' fill='${hex}'/>
+      <rect x='-5' y='-34' width='10' height='25' rx='1.2' fill='${hex}'/>
+      <path d='M-5 -13 H5 M-5 -30 H5' fill='none'/>
+      <rect x='-5' y='-26' width='10' height='9' fill='#fff' fill-opacity='.55' stroke='none'/>
+    </g>
+  </svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}") 2 29, pointer`;
+};
+
 export const setUpPaintTools = (artboard) => {
   const swatches = document.querySelector('#swatches');
   const customColor = document.querySelector('#custom-color');
@@ -22,6 +36,7 @@ export const setUpPaintTools = (artboard) => {
   const chooseTool = (name) => {
     tool = name;
     artboard.element.dataset.activeTool = name;
+    artboard.element.style.cursor = name === 'fill' ? crayonCursor(color) : '';
     artboard.clearPreview();
     toolButtons.forEach((button) => button.setAttribute('aria-pressed', button.dataset.tool === name));
   };
