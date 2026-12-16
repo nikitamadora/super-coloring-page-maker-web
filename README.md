@@ -15,7 +15,11 @@ http://www.supercoloringpagemaker.com/
     - Server will run on port 4001. Port can be changed in server.js if needed.
     - Open browser, navigate to localhost:4001
     - Enjoy!
-    
+
+    To run it on your own computer with no database: npm run local
+    After changing anything in _javascript: npm run build
+    To check the region finder: npm test
+
 <hr>
 
 ### INTRODUCTION
@@ -39,6 +43,8 @@ http://www.supercoloringpagemaker.com/
     
     Users can currently:
     - Generate a random assortment of basic geometric shapes on a digital canvas
+    - Pick a color and click any space between the lines to fill it
+    - Add more shapes as a new layer, and color the new spaces it makes
     - Add their creation to a public gallery
     - Print their masterpiece (and color, use for collage, etc.)
     - Take a screenshot of their coloring page to color it digitally

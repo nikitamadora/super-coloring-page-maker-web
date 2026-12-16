@@ -1,3 +1,5 @@
+import { drawThumbnail } from './artboard.js';
+
 document.addEventListener('DOMContentLoaded', () => {
   const API_BASE = '/api/v1';
   const galleryGrid = document.querySelector('#gallery-grid');
@@ -20,28 +22,9 @@ document.addEventListener('DOMContentLoaded', () => {
       galleryItem.classList.add('gallery-item');
       galleryItem.setAttribute('href', `/view/${artworkID}`);
 
-      // create shapes for the artwork
-      let artworkData = JSON.parse(galleryObj.canvasData); 
-      let numShapes = artworkData.length;
-      for (let i = 0; i < numShapes; i++) {
-        let shape = {
-          id: i,
-          type: artworkData[i].type,
-          x: artworkData[i].x,
-          y: artworkData[i].y,
-          h: artworkData[i].h,
-          w: artworkData[i].w
-        }
-        let artworkShape = document.createElement('div');
-        artworkShape.classList.add('shape', `${shape.type}`);
-        if (shape.type === 'rectangle' || shape.type === 'oval') {
-          artworkShape.setAttribute('style', `width:${shape.w/3}px; height:${shape.h/3}px; transform: translate(${shape.x/3}px,${shape.y/3}px)`);
-        } else if (shape.type === 'circle' || shape.type === 'square') {
-          artworkShape.setAttribute('style', `width:${shape.w/3}px; height:${shape.w/3}px; transform: translate(${shape.x/3}px, ${shape.y/3}px`);
-        };
-        galleryItem.appendChild(artworkShape);
-      }
-      
+      // draw the artwork, with its colors
+      drawThumbnail(galleryItem, galleryObj.canvasData, 412, 495);
+
       galleryGrid.appendChild(galleryItem);
     });
   };

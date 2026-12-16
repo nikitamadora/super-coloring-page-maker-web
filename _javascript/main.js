@@ -1,3 +1,6 @@
+import { Artboard } from './artboard.js';
+import { setUpPaintTools } from './paint-tools.js';
+
 document.addEventListener('DOMContentLoaded', () => {
   console.log('Hello Developer! Check out my GitHub, and feel free to play around!');
 });
@@ -6,7 +9,9 @@ document.addEventListener('DOMContentLoaded', () => {
 //                    Canvas Logic
 // ----------------------------------------------------
 
-const canvas = document.querySelector('.canvas');
+const artboard = new Artboard(document.querySelector('.canvas'));
+setUpPaintTools(artboard);
+
 const canvasForm = document.querySelector('#canvas-form');
 let numShapesEl = document.querySelector('#num-shapes');
 
@@ -16,32 +21,23 @@ let getRandomNum = (min, max) => {
   return Math.floor(Math.random() * (max - min)) + min;
 };
 
-let canvasData = [];
+// Each Create! adds a new layer of shapes on top of what is already there.
 const createCanvas = (e) => {
   e.preventDefault();
   let userShapeChoice = canvasForm.querySelector('input[type=radio]:checked').value;
   let numShapes = numShapesEl.value;
+  let newShapes = [];
   for (let i = 0; i < numShapes; i++) {
-    let shape = {
+    newShapes.push({
       id: i,
       type: userShapeChoice,
       x: getRandomNum(-100, 500),
       y: getRandomNum(-100, 600),
       h: getRandomNum(3, 350),
       w: getRandomNum(3, 350)
-    }
-    // Adds `shape` object to array for both rendering shapes in canvas now, and exporting to db for later retrieval
-    canvasData.push(shape);
-
-    let domShape = document.createElement('div');
-    domShape.classList.add('shape', `${shape.type}`);
-    if (shape.type === 'rectangle' || shape.type === 'oval') {
-      domShape.setAttribute('style', `width:${shape.w}px; height:${shape.h}px; transform: translate(${shape.x}px,${shape.y}px)`);
-    } else if (shape.type === 'circle' || shape.type === 'square') {
-      domShape.setAttribute('style', `width:${shape.w}px; height:${shape.w}px; transform: translate(${shape.x}px, ${shape.y}px`);
-    };
-      canvas.appendChild(domShape);
-  };
+    });
+  }
+  artboard.addShapes(newShapes);
 };
 
 canvasForm.addEventListener('submit', createCanvas);
@@ -49,13 +45,7 @@ canvasForm.addEventListener('submit', createCanvas);
 // ------------------------------------------- Clear Canvas
 const clearButton = document.querySelector('#clear-button');
 
-const clearCanvas = () => {
-  canvas.innerHTML = '';
-  canvasData = [];
-};
-
-clearButton.addEventListener('click', clearCanvas);
-
+clearButton.addEventListener('click', () => artboard.clear());
 
 // --------------------------------
 //             Buttons
@@ -71,12 +61,9 @@ printButton.addEventListener('click', () => {
 const collectionButton = document.querySelector('#collection-btn');
 
 const addToCollection = () => {
-  let canvasContents = document.querySelector('.canvas').children;
-  if (canvasContents.length > 0) {
-    let exportableString = JSON.stringify(canvasData);
-
+  if (artboard.shapes.length > 0) {
     let exportableData = new URLSearchParams();
-    exportableData.append("canvasData", `${exportableString}`);
+    exportableData.append("canvasData", artboard.pack());
 
     let postOptions = {
       method: 'POST',

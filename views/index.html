@@ -6,7 +6,8 @@
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <title>Super Coloring Page Maker!</title>
     <link rel='stylesheet' href='css/main.css'>
-    <script defer type='text/javascript' src='lib/main.js'></script>
+    <link rel='stylesheet' href='css/coloring.css'>
+    <script type='module' src='lib/main.js'></script>
     <script defer type='text/javascript' src='lib/popop.js'></script>
   </head>
   <body>
@@ -31,6 +32,30 @@
           <div class='canvas'>
             <!-- Wonderful Shapes Render Here! -->
           </div>
+        </div>
+
+        <!-- --== PAINT TOOLS ==-- -->
+        <div class='column paint-column'>
+          <section id='paint-panel' aria-label='Paint tools'>
+            <h4>Colors</h4>
+            <div id='swatches'>
+              <!-- Color Swatches Render Here! -->
+            </div>
+            <label id='custom-color-label'>
+              <span id='current-color'></span>
+              <span>Any color</span>
+              <input id='custom-color' type='color'>
+            </label>
+            <div class='tool-buttons'>
+              <button type='button' class='tool-btn' data-tool='fill'>Fill</button>
+              <button type='button' class='tool-btn' data-tool='pick'>Pick up a color</button>
+              <button type='button' class='tool-btn' data-tool='erase'>Erase</button>
+            </div>
+            <div class='tool-buttons history-buttons'>
+              <button type='button' class='tool-btn' id='undo-btn'>Undo</button>
+              <button type='button' class='tool-btn' id='redo-btn'>Redo</button>
+            </div>
+          </section>
         </div>
 
         <!-- --== SIDEBAR ==-- -->
@@ -93,9 +118,8 @@
           </div>
 
           <!-- -= HELP MENU =- -->
-          <button type='button' class='super-button popop-open-btn has-text-centered title is-5' data-modal-id='modal-1'>Help?</div>
+          <button type='button' class='super-button popop-open-btn has-text-centered title is-5' data-modal-id='modal-1'>Help?</button>
 
-          </div>
         </div>
       </div>
 
@@ -107,6 +131,8 @@
             Use the controls to add your choice of shapes to the canvas. Once you have a design that you like, you can:
           </p>
           <ul class='is-family-code'>
+            <li>Pick a color, then click any space to fill it in</li>
+            <li>Create more shapes to add a new layer of lines on top, and color the new spaces</li>
             <li>Print a real life hard copy to color in</li>
             <li>Add it to the Gallery</li>
             <li>Take a screenshot and color it in your favorite tablet program (I recommend Procreate on the iPad!)</li>

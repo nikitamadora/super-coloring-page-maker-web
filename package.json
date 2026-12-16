@@ -10,7 +10,10 @@
     "nodemon": "^3.1.9"
   },
   "scripts": {
-    "start": "nodemon server.js"
+    "start": "nodemon server.js",
+    "local": "node local.mjs",
+    "build": "cd _javascript && cp main.js view.js gallery.js artboard.js paint-tools.js regions.js ../dist/lib/",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
