@@ -36,7 +36,7 @@
           <form id='canvas-form'>
             <div class='count'>
               <label class='question' for='num-shapes'>How many shapes would you like?</label>
-              <input id='num-shapes' type='number' name='numShapes' min='1' max='10000' value='25'>
+              <input id='num-shapes' type='number' name='numShapes' min='1' max='10000' value='12'>
             </div>
             <fieldset class='shape-picker'>
               <legend>Pick A Shape!</legend>
@@ -77,9 +77,9 @@
             <!-- Color Swatches Render Here! -->
           </div>
           <label class='any-color'>
-            <span id='current-color'></span>
+            <span class='color-dot' id='current-color'></span>
             <span>Any color</span>
-            <input id='custom-color' type='color'>
+            <input class='color-input' id='custom-color' type='color'>
           </label>
           <div class='tools'>
           <button type='button' class='tool' data-tool='fill'>
@@ -94,6 +94,18 @@
             <svg class='icon' viewBox='0 0 24 24' aria-hidden='true'><path d='M9 19.5l-4.8-4.8a1.5 1.5 0 0 1 0-2.1l8.2-8.2a1.5 1.5 0 0 1 2.1 0l5.1 5.1a1.5 1.5 0 0 1 0 2.1l-7.9 7.9zM8.4 8.4l7.2 7.2M9 19.5h11'/></svg>
             <span>Erase</span>
           </button>
+          </div>
+          <div class='lines'>
+            <label class='switch'>
+              <input id='lines-toggle' type='checkbox' role='switch' checked>
+              <span class='track' aria-hidden='true'></span>
+              <span>Show lines</span>
+            </label>
+            <label class='any-color'>
+              <span class='color-dot' id='current-line-color'></span>
+              <span>Line color</span>
+              <input class='color-input' id='line-color' type='color' value='#000000'>
+            </label>
           </div>
         </section>
 
@@ -118,6 +130,7 @@
       <ul>
         <li><strong>Pick a color</strong>, then click any space to fill it in</li>
         <li><strong>Create more shapes</strong> to add a new layer of lines on top, and color the new spaces</li>
+        <li>Change the <strong>line color</strong>, or switch the lines off to see only your colors</li>
         <li><strong>Print</strong> a real life hard copy to color in</li>
         <li>Add it to the <strong>Gallery</strong></li>
         <li>Take a <strong>screenshot</strong> and color it in your favorite tablet program (I recommend Procreate on the iPad!)</li>

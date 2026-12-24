@@ -1,4 +1,4 @@
-// The panel beside the canvas: colors, fill, pick up, erase, undo, and redo.
+// The panel beside the canvas: colors, fill, pick up, erase, lines, undo, and redo.
 const PALETTE = [
   '#ff4180', '#ff8fb3', '#ffd0dc', '#b3123f',
   '#ff6b3d', '#ffa552', '#ffd95c', '#fff2b0',
@@ -62,6 +62,22 @@ export const setUpPaintTools = (artboard) => {
 
   customColor.addEventListener('input', () => chooseColor(customColor.value));
   toolButtons.forEach((button) => button.addEventListener('click', () => chooseTool(button.dataset.tool)));
+
+  // ------------------------------------------------ Lines
+  const linesToggle = document.querySelector('#lines-toggle');
+  const lineColor = document.querySelector('#line-color');
+  const currentLineColor = document.querySelector('#current-line-color');
+
+  const chooseLineColor = () => {
+    currentLineColor.style.backgroundColor = lineColor.value;
+    artboard.colorLines(lineColor.value);
+  };
+
+  linesToggle.addEventListener('change', () => artboard.showLines(linesToggle.checked));
+  lineColor.addEventListener('input', chooseLineColor);
+  // A reloaded page can keep the old choices in these two controls.
+  artboard.showLines(linesToggle.checked);
+  chooseLineColor();
 
   // ------------------------------------------------ On the canvas
   artboard.element.addEventListener('pointermove', (event) => {

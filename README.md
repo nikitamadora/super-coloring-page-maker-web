@@ -48,6 +48,7 @@ https://nikitamadora.github.io/super-coloring-page-maker-web/
     - Generate a random assortment of basic geometric shapes on a digital canvas
     - Pick a color and click any space between the lines to fill it
     - Add more shapes as a new layer, and color the new spaces it makes
+    - Change the color of the lines, or switch them off to see only the colors
     - Add their creation to a public gallery
     - Print their masterpiece (and color, use for collage, etc.)
     - Take a screenshot of their coloring page to color it digitally

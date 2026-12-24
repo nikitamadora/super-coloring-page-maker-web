@@ -200,5 +200,6 @@ a { color: var(--orchid); text-underline-offset: 3px; }
   .site-footer,
   .sky::before,
   .sky::after { display: none; }
-  .sky { background: none; }
+  .sky { background: none; overflow: visible; }
+  body { display: block; min-height: 0; }
 }

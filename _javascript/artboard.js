@@ -2,11 +2,12 @@
 import { SCALE, WIDTH, HEIGHT, shapeSize, findRegions, carryColors, packArtwork, unpackArtwork, applyFills } from './regions.js';
 
 const HISTORY_LIMIT = 200;
+export const LINE_COLOR = '#000000';
 
 const toRGB = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 
-const drawLines = (ctx, shapes, scale) => {
-  ctx.strokeStyle = '#000';
+const drawLines = (ctx, shapes, scale, color = LINE_COLOR) => {
+  ctx.strokeStyle = color;
   ctx.lineWidth = SCALE;
   const inset = SCALE / 2;
   for (const shape of shapes) {
@@ -74,6 +75,8 @@ export class Artboard {
     this.undoStack = [];
     this.redoStack = [];
     this.previewed = 0;
+    this.lineColor = LINE_COLOR;
+    this.linesShown = true;
     this.onChange = () => {};
     this.show([], null);
   }
@@ -84,21 +87,39 @@ export class Artboard {
     if (shapes !== this.shapes) {
       this.shapes = shapes;
       this.regions = findRegions(shapes);
-      this.lineLayer.clearRect(0, 0, WIDTH, HEIGHT);
-      drawLines(this.lineLayer, shapes, SCALE);
+      this.drawLines();
     }
     this.colors = colors ?? this.regions.seeds.map(() => null);
     paintAll(this.colorLayer, this.regions, this.colors);
   }
 
+  drawLines() {
+    this.lineLayer.clearRect(0, 0, WIDTH, HEIGHT);
+    drawLines(this.lineLayer, this.shapes, SCALE, this.lineColor);
+  }
+
+  // The color under the lines already reaches from one space to the next,
+  // so hiding the lines leaves no gaps.
+  showLines(shown) {
+    this.linesShown = shown;
+    this.lineLayer.canvas.hidden = !shown;
+  }
+
+  colorLines(color) {
+    this.lineColor = color;
+    this.drawLines();
+  }
+
   open(canvasData) {
-    const { shapes, fills } = unpackArtwork(canvasData);
+    const { shapes, fills, lineColor, linesHidden } = unpackArtwork(canvasData);
+    this.lineColor = lineColor ?? LINE_COLOR;
+    this.showLines(!linesHidden);
     this.show(shapes, null);
     this.show(shapes, applyFills(this.regions, fills));
   }
 
   pack() {
-    return packArtwork(this.shapes, this.regions, this.colors);
+    return packArtwork(this.shapes, this.regions, this.colors, this.lineColor, !this.linesShown);
   }
 
   // ------------------------------------------------ Changing
@@ -173,7 +194,7 @@ export class Artboard {
 
 // A small flat copy of a saved drawing, for the gallery.
 export const drawThumbnail = (parent, canvasData, width, height) => {
-  const { shapes, fills } = unpackArtwork(canvasData);
+  const { shapes, fills, lineColor, linesHidden } = unpackArtwork(canvasData);
   const thumbnail = addLayer(parent, 'art-thumbnail', width, height);
   if (fills.length) {
     const full = new OffscreenCanvas(WIDTH, HEIGHT);
@@ -181,5 +202,5 @@ export const drawThumbnail = (parent, canvasData, width, height) => {
     paintAll(full.getContext('2d'), regions, applyFills(regions, fills));
     thumbnail.drawImage(full, 0, 0, width, height);
   }
-  drawLines(thumbnail, shapes, (width / WIDTH) * SCALE);
+  if (!linesHidden) drawLines(thumbnail, shapes, (width / WIDTH) * SCALE, lineColor);
 };

@@ -25,12 +25,15 @@
 @media print {
   .art-preview { display: none; }
 
+  /* Phones print with no page margin, and printers cannot reach the very edge of
+     the paper. So the drawing keeps its own margin, and fits the page both ways. */
   .canvas {
-    width: 100%;
+    width: min(90%, 75vh);
     max-width: none;
-    margin: 40px auto 0;
+    margin: 4vh auto 0;
     border: 2px solid #000;
     border-radius: 0;
     box-shadow: none;
+    break-inside: avoid;
   }
 }
