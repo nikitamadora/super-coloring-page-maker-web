@@ -1,5 +1,6 @@
 import { Artboard } from './artboard.js';
 import { setUpPaintTools } from './paint-tools.js';
+import { saveDrawing, replaceDrawing, getDrawing, links } from './gallery-api.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   console.log('Hello Developer! Check out my GitHub, and feel free to play around!');
@@ -10,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ----------------------------------------------------
 
 const artboard = new Artboard(document.querySelector('.canvas'));
-setUpPaintTools(artboard);
+const paintTools = setUpPaintTools(artboard);
 
 const canvasForm = document.querySelector('#canvas-form');
 let numShapesEl = document.querySelector('#num-shapes');
@@ -56,31 +57,65 @@ printButton.addEventListener('click', () => {
   window.print();
 });
 
-// --------------------------------------------- Add to Collection
+// --------------------------------------------- Add to Gallery
+// The public copy on GitHub has no gallery, so it has no button either.
 
 const collectionButton = document.querySelector('#collection-btn');
+if (collectionButton) setUpGallery();
 
-const addToCollection = () => {
-  if (artboard.shapes.length > 0) {
-    let exportableData = new URLSearchParams();
-    exportableData.append("canvasData", artboard.pack());
+function setUpGallery() {
+  const modal = document.querySelector('#save-modal');
+  const ask = document.querySelector('#save-ask');
+  const result = document.querySelector('#save-result');
+  const message = document.querySelector('#save-message');
+  const galleryLink = document.querySelector('#save-link');
+  const yesButton = document.querySelector('#save-yes');
 
-    let postOptions = {
-      method: 'POST',
-      body: exportableData,
-      redirect: 'follow'
-    };
+  // Kita, editing a drawing that is already in the gallery: ?edit=<its id>
+  const editId = new URLSearchParams(window.location.search).get('edit');
+  let editing = false;
 
-    fetch("/api/v1/artboard", postOptions)
-      .then(response => response.json())
-      .then(result => console.log(result))
-      .catch(error => console.log('error', error));
-    
-    alert('Thank you for your submission!');
-  } else {
-    alert('Sorry! As subjectively lovely as a blank canvas is, you may not submit one to the collection.');
+  const show = (text, done = true) => {
+    message.textContent = text;
+    ask.hidden = true;
+    result.hidden = false;
+    galleryLink.hidden = !done;
+    modal.classList.add('popop-show');
+  };
+
+  const save = async () => {
+    yesButton.disabled = collectionButton.disabled = true;
+    try {
+      if (editing) await replaceDrawing(editId, artboard.pack());
+      else await saveDrawing(artboard.pack());
+      show(editing ? 'Your changes are saved.' : 'Your drawing is in the Gallery!');
+    } catch (error) {
+      show(error.message, false);
+    }
+    yesButton.disabled = collectionButton.disabled = false;
+  };
+
+  collectionButton.addEventListener('click', () => {
+    if (!artboard.shapes.length) return show('Add some shapes first! A blank page can\u2019t go in the Gallery.', false);
+    if (editing) return save();
+    ask.hidden = false;
+    result.hidden = true;
+    modal.classList.add('popop-show');
+  });
+  yesButton.addEventListener('click', save);
+  galleryLink.href = links.gallery;
+  modal.querySelectorAll('.save-close').forEach((button) =>
+    button.addEventListener('click', () => modal.classList.remove('popop-show')));
+
+  if (editId) {
+    getDrawing(editId)
+      .then((drawing) => {
+        if (!drawing.admin) return;
+        artboard.open(drawing.data);
+        paintTools.syncLines();
+        editing = true;
+        collectionButton.textContent = 'Save changes';
+      })
+      .catch((error) => show(error.message, false));
   }
-};
-
-// The public site has no gallery, so it has no button either.
-collectionButton?.addEventListener('click', addToCollection);
+}

@@ -4,6 +4,8 @@
     <meta charset='utf-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <title>Super Coloring Page Maker!</title>
+    <meta name='gallery-api' content='/api/color/drawings'>
+    <meta name='site-root' content=''>
     <link rel='preconnect' href='https://fonts.googleapis.com'>
     <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
     <link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,600&display=swap'>
@@ -21,7 +23,9 @@
       </a>
       <nav class='site-nav'>
         <a href='/' aria-current="page">Make Your Own!</a>
+        <!-- gallery -->
         <a href='/gallery'>Gallery</a>
+        <!-- /gallery -->
         <a href='/about'>About</a>
         <button type='button' class='popop-open-btn' data-modal-id='modal-1'>Help?</button>
       </nav>
@@ -118,7 +122,9 @@
           <button type='button' class='btn' id='redo-btn'>Redo</button>
           <button type='button' class='btn' id='clear-button'>Clear Canvas</button>
           <button type='button' class='btn btn-night' id='print-btn'>Print!</button>
+          <!-- gallery -->
           <button type='button' class='btn btn-night' id='collection-btn'>Add to Gallery!</button>
+          <!-- /gallery -->
         </div>
 
       </div>
@@ -135,12 +141,43 @@
         <li><strong>Create more shapes</strong> to add a new layer of lines on top, and color the new spaces</li>
         <li>Press <strong>Mix your own line color</strong> to change the lines, or switch them off to see only your colors</li>
         <li><strong>Print</strong> a real life hard copy to color in</li>
-        <li>Add it to the <strong>Gallery</strong></li>
+        <!-- gallery -->
+        <li>Add it to the <strong>Gallery</strong> for everyone to see</li>
+        <!-- /gallery -->
         <li>Take a <strong>screenshot</strong> and color it in your favorite tablet program (I recommend Procreate on the iPad!)</li>
       </ul>
       <p>Enjoy!</p>
       <button type='button' class='popop-close-btn btn btn-night'>Close</button>
     </div>
+
+    <!-- gallery -->
+    <!-- --== ADD TO GALLERY ==- -->
+    <div class='popop-modal' id='save-modal' role='dialog' aria-labelledby='save-title'>
+      <h1 class='headline' id='save-title'>Add to the <em>Gallery</em></h1>
+      <div id='save-ask'>
+        <p>
+          <strong>Everyone who visits will be able to see your drawing.</strong>
+          Nothing about you is saved with it, only the drawing. Once it's in, you can't change it or take it down yourself.
+        </p>
+        <p class='fine-print'>
+          By adding it, you agree to the
+          <a href='https://nikitamadora.com/terms' target='_blank' rel='noopener'>Terms</a> and the
+          <a href='https://nikitamadora.com/privacy' target='_blank' rel='noopener'>Privacy Policy</a>.
+        </p>
+        <div class='modal-buttons'>
+          <button type='button' class='btn btn-wash' id='save-yes'>Add it!</button>
+          <button type='button' class='btn save-close'>Never mind</button>
+        </div>
+      </div>
+      <div id='save-result' hidden>
+        <p id='save-message'></p>
+        <div class='modal-buttons'>
+          <a class='btn btn-wash' id='save-link'>See the Gallery</a>
+          <button type='button' class='btn save-close'>Close</button>
+        </div>
+      </div>
+    </div>
+    <!-- /gallery -->
 
     <footer class='site-footer'>
       <a href='https://www.instagram.com/nikitamadora/'>@nikitamadora</a>

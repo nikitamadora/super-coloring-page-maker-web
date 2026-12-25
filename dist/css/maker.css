@@ -391,6 +391,9 @@
 .popop-modal ul { padding-left: 1.2em; }
 .popop-modal li { margin-bottom: var(--space-xs); }
 
+.fine-print { color: var(--soft); font-size: 0.875rem; }
+.modal-buttons { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); }
+
 /* ------------------------------------ TABLETS: shapes run across the top */
 @media (max-width: 1100px) {
   .studio {
