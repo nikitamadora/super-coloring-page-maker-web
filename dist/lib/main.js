@@ -165,7 +165,7 @@ function setUpGallery() {
         artboard.open(drawing.data);
         paintTools.syncLines();
         editing = true;
-        collectionButton.textContent = 'Save changes';
+        collectionButton.querySelector('span').textContent = 'Save changes';
       })
       .catch((error) => show(error.message, false));
   }

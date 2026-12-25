@@ -6,7 +6,7 @@
   display: grid;
   grid-template:
     'shapes canvas colors' auto
-    'actions actions actions' auto
+    'shapes actions colors' 1fr
     / 264px calc(var(--canvas-height) * 5 / 6) 264px;
   gap: var(--gutter);
   justify-content: center;
@@ -390,30 +390,14 @@
 .star-builder input[type='range'] { width: 100%; max-width: 220px; accent-color: var(--orchid); }
 
 /* ------------------------------------ UNDER THE CANVAS */
+/* One column, exactly as wide as the canvas: Print, then the quieter Gallery. */
 .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  justify-content: center;
+  display: grid;
+  gap: 14px;
+  align-self: start;
 }
 
-.actions { align-items: center; margin-top: var(--space-sm); }
-
-/* Print: the big finish, in Moonlit, with sparkles on hover */
-.btn-print {
-  position: relative;
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  min-height: 64px;
-  padding: 0 44px;
-  color: var(--night);
-  font-size: 1.375rem;
-  background: linear-gradient(120deg, #f69ad0 0%, #cda8f3 52%, #87baf9 100%);
-  border: 0;
-}
-
-.btn-print .icon { width: 28px; height: 28px; }
+.actions .btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.01); }
 
 .sparkles { position: absolute; inset: 0; pointer-events: none; }
 
@@ -481,7 +465,7 @@
     grid-template:
       'shapes shapes' auto
       'canvas colors' auto
-      'actions actions' auto
+      'actions colors' 1fr
       / minmax(0, 625px) 264px;
   }
 

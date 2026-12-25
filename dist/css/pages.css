@@ -9,6 +9,7 @@
 
 .centered { text-align: center; }
 .centered > .btn { margin-top: 32px; }
+.stack { display: grid; gap: 14px; width: min(100%, 420px); margin: 32px auto 0; }
 
 /* ------------------------------------ GALLERY */
 #gallery-grid {
@@ -110,5 +111,6 @@
 
 @media print {
   #view-note,
+  .stack,
   .fine-print { display: none; }
 }
