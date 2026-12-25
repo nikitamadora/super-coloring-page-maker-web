@@ -68,6 +68,7 @@
 }
 
 .shape-picker legend { width: 100%; margin-bottom: var(--space-sm); }
+.shape-picker .shape-option:last-child { grid-column: 1 / -1; }
 
 .shape-option {
   position: relative;
@@ -456,7 +457,8 @@
 
   .shapes { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; }
   .shapes h2 { display: none; }
-  .shape-picker { flex: 1 1 320px; grid-template-columns: repeat(4, 1fr); }
+  .shape-picker { flex: 1 1 320px; grid-template-columns: repeat(3, 1fr); }
+  .shape-picker .shape-option:last-child { grid-column: auto; }
   .count { flex: 0 1 180px; }
   #create-btn { flex: 0 0 160px; width: auto; }
 }
