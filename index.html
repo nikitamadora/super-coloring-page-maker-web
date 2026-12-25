@@ -35,7 +35,7 @@
           <form id='canvas-form'>
             <div class='count'>
               <label class='question' for='num-shapes'>How many shapes would you like?</label>
-              <input id='num-shapes' type='number' name='numShapes' min='1' max='10000' value='25'>
+              <input id='num-shapes' type='number' name='numShapes' min='1' max='10000' value='12'>
             </div>
             <fieldset class='shape-picker'>
               <legend>Pick A Shape!</legend>
@@ -71,15 +71,16 @@
 
         <!-- --== COLORS ==-- -->
         <section class='panel colors'>
-          <h2>Colors</h2>
+          <h2>Choose a color</h2>
           <div id='swatches'>
             <!-- Color Swatches Render Here! -->
           </div>
-          <label class='any-color'>
-            <span id='current-color'></span>
-            <span>Any color</span>
-            <input id='custom-color' type='color'>
-          </label>
+          <div class='color-pick'>
+            <button type='button' class='any-color' id='custom-color'>
+              <span class='color-dot rainbow' id='current-color'></span>
+              <span>Mix your own fill color</span>
+            </button>
+          </div>
           <div class='tools'>
           <button type='button' class='tool' data-tool='fill'>
             <svg class='icon' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 20l1.2-4.6L15.6 5a1.8 1.8 0 0 1 2.6 0l.8.8a1.8 1.8 0 0 1 0 2.6L8.6 18.8z'/><path d='M13 7.6l3.4 3.4M5.2 15.4l3.4 3.4'/></svg>
@@ -93,6 +94,20 @@
             <svg class='icon' viewBox='0 0 24 24' aria-hidden='true'><path d='M9 19.5l-4.8-4.8a1.5 1.5 0 0 1 0-2.1l8.2-8.2a1.5 1.5 0 0 1 2.1 0l5.1 5.1a1.5 1.5 0 0 1 0 2.1l-7.9 7.9zM8.4 8.4l7.2 7.2M9 19.5h11'/></svg>
             <span>Erase</span>
           </button>
+          </div>
+          <div class='lines'>
+            <h2>Lines</h2>
+            <label class='switch'>
+              <input id='lines-toggle' type='checkbox' role='switch' checked>
+              <span class='track' aria-hidden='true'></span>
+              <span>Show lines</span>
+            </label>
+            <div class='color-pick opens-up'>
+              <button type='button' class='any-color' id='line-color'>
+                <span class='color-dot rainbow' id='current-line-color'></span>
+                <span>Mix your own line color</span>
+              </button>
+            </div>
           </div>
         </section>
 
@@ -114,8 +129,9 @@
         Use the controls to add your choice of shapes to the canvas. Once you have a design that you like, you can:
       </p>
       <ul>
-        <li><strong>Pick a color</strong>, then click any space to fill it in</li>
+        <li><strong>Pick a color</strong>, or press <strong>Mix your own fill color</strong> to make any color you like, then click any space to fill it in</li>
         <li><strong>Create more shapes</strong> to add a new layer of lines on top, and color the new spaces</li>
+        <li>Press <strong>Mix your own line color</strong> to change the lines, or switch them off to see only your colors</li>
         <li><strong>Print</strong> a real life hard copy to color in</li>
         <li>Take a <strong>screenshot</strong> and color it in your favorite tablet program (I recommend Procreate on the iPad!)</li>
       </ul>
