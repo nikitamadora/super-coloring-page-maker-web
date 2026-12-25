@@ -105,6 +105,36 @@ a { color: var(--orchid); text-underline-offset: 3px; }
 .btn-wash { background: var(--wash); }
 .btn-night { color: var(--white); background: var(--night); }
 
+/* Print: the big finish. White, with a Moonlit rim, and sparkles on hover. */
+.btn-print {
+  position: relative;
+  gap: 10px;
+  min-height: 68px;
+  padding: 0 44px;
+  color: #5b5cc8;
+  font-size: 1.5rem;
+  background:
+    linear-gradient(var(--white), var(--white)) padding-box,
+    linear-gradient(120deg, #f69ad0 0%, #cda8f3 52%, #87baf9 100%) border-box;
+  border: 3px solid transparent;
+  border-radius: 34px;
+}
+
+.btn-print .icon { width: 28px; height: 28px; }
+
+/* The quieter button that goes with it. */
+.btn-quiet {
+  gap: 10px;
+  min-height: 52px;
+  color: #5b5cc8;
+  font-size: 1.0625rem;
+  background: rgba(255, 255, 255, 0.7);
+  border: 0;
+  border-radius: 30px;
+}
+
+.btn-quiet .icon { width: 22px; height: 22px; }
+
 .icon {
   flex: none;
   width: 24px;

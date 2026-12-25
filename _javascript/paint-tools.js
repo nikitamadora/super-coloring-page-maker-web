@@ -76,7 +76,8 @@ export const setUpPaintTools = (artboard) => {
   };
 
   linesToggle.addEventListener('change', () => artboard.showLines(linesToggle.checked));
-  createColorPicker(document.querySelector('#line-color'), chooseLineColor).set(LINE_COLOR);
+  const lineMixer = createColorPicker(document.querySelector('#line-color'), chooseLineColor);
+  lineMixer.set(LINE_COLOR);
   // A reloaded page can keep the old choice in the switch.
   artboard.showLines(linesToggle.checked);
   chooseLineColor(LINE_COLOR);
@@ -117,4 +118,13 @@ export const setUpPaintTools = (artboard) => {
   artboard.onChange();
   chooseColor(PALETTE[0]);
   mixer.set(color);
+
+  return {
+    // After a saved drawing is opened, show its line choices in the panel.
+    syncLines() {
+      linesToggle.checked = artboard.linesShown;
+      currentLineColor.style.backgroundColor = artboard.lineColor;
+      lineMixer.set(artboard.lineColor);
+    },
+  };
 };

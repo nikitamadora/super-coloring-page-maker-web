@@ -3,7 +3,9 @@
   <head>
     <meta charset='utf-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <title>Super Coloring Page Maker!</title>
+    <title>Gallery | Super Coloring Page Maker!</title>
+    <meta name='gallery-api' content='/api/color/drawings'>
+    <meta name='site-root' content=''>
     <link rel='preconnect' href='https://fonts.googleapis.com'>
     <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
     <link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,600&display=swap'>
@@ -27,9 +29,21 @@
 
     <main class='page centered'>
       <h1 class='headline'>Community <em>Gallery</em></h1>
-      <p class='lede'>Most recent submissions are at the end!</p>
+      <p class='lede'>Drawings people made here and chose to share. The newest are first!</p>
+      <p class='admin-note' id='gallery-admin' hidden>
+        <strong>Hi Kita!</strong> You're signed in, so only you see the Hide, Edit, and Delete buttons.
+        Hidden drawings look faded here, and visitors can't see them at all.
+      </p>
       <div id='gallery-grid'><!-- -= Artwork Spawn Point =- --></div>
+      <p id='gallery-note' role='status'></p>
+      <button type='button' class='btn' id='gallery-more' hidden>See more</button>
       <a href='/' class='btn btn-wash'>Make Your Own!</a>
+      <p class='fine-print'>
+        Every drawing here is free for anyone to print and use
+        (<a href='https://creativecommons.org/publicdomain/zero/1.0/'>CC0</a>). Drawings are shared under the
+        <a href='https://nikitamadora.com/terms'>Terms</a> and the
+        <a href='https://nikitamadora.com/privacy'>Privacy Policy</a>.
+      </p>
     </main>
 
     <footer class='site-footer'>

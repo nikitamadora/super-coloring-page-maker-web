@@ -11,16 +11,19 @@ const DIST = path.join(ROOT, 'dist');
 const GALLERY = path.join(ROOT, 'local-gallery.json');
 const PORT = process.env.PORT || 4001;
 const TYPES = { '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.html': 'text/html; charset=utf-8' };
-const PAGES = { '/': 'index.html', '/gallery': 'gallery.html', '/about': 'about.html' };
+const PAGES = { '/': 'index.html', '/gallery': 'gallery.html', '/about': 'about.html', '/view': 'printView.html' };
 
+// Drawings saved the old way ({ _id, canvasData }) are read as the new shape.
 const loadGallery = async () => {
   try {
-    return JSON.parse(await readFile(GALLERY, 'utf8'));
+    const saved = JSON.parse(await readFile(GALLERY, 'utf8'));
+    return saved.map((d, i) => (d.data ? d : { id: d._id, data: d.canvasData, createdAt: i + 1 }));
   } catch (error) {
     if (error.code === 'ENOENT') return [];
     throw error;
   }
 };
+const saveGallery = (gallery) => writeFile(GALLERY, JSON.stringify(gallery));
 
 const readBody = async (req) => {
   let body = '';
@@ -45,20 +48,36 @@ const sendFile = async (res, file) => {
 createServer(async (req, res) => {
   try {
     const url = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-    const api = url.match(/^\/api\/v1\/artboard\/?([^/]*)$/);
-
-    if (api && req.method === 'POST') {
-      const canvasData = new URLSearchParams(await readBody(req)).get('canvasData');
-      const artboard = { _id: randomUUID(), canvasData };
-      await writeFile(GALLERY, JSON.stringify([...(await loadGallery()), artboard]));
-      return json(res, artboard);
-    }
+    // The same gallery doors as nikitamadora.com (/api/color/drawings), minus the
+    // locks: on this computer everyone is Kita, so every drawing can be changed.
+    const api = url.match(/^\/api\/color\/drawings\/?([^/]*)$/);
     if (api) {
       const gallery = await loadGallery();
-      return json(res, api[1] ? gallery.find((a) => a._id === api[1]) ?? null : gallery);
+      const [, id] = api;
+      const found = gallery.find((d) => d.id === id);
+      if (!id && req.method === 'GET') {
+        return json(res, { drawings: gallery.toReversed(), next: null, admin: true });
+      }
+      if (!id && req.method === 'POST') {
+        const drawing = { id: randomUUID(), data: JSON.parse(await readBody(req)).canvasData, createdAt: Date.now() };
+        await saveGallery([...gallery, drawing]);
+        return json(res, { id: drawing.id }, 201);
+      }
+      if (!found) return json(res, { error: 'That drawing is not in the gallery.' }, 404);
+      if (req.method === 'GET') return json(res, { ...found, admin: true });
+      if (req.method === 'PATCH') {
+        const { hidden, canvasData } = JSON.parse(await readBody(req));
+        if (typeof hidden === 'boolean') found.hidden = hidden || undefined;
+        if (canvasData) found.data = canvasData;
+        await saveGallery(gallery);
+        return json(res, { ok: true });
+      }
+      if (req.method === 'DELETE') {
+        await saveGallery(gallery.filter((d) => d !== found));
+        return json(res, { ok: true });
+      }
     }
     if (PAGES[url]) return await sendFile(res, path.join(ROOT, 'views', PAGES[url]));
-    if (url.startsWith('/view/')) return await sendFile(res, path.join(ROOT, 'views/printView.html'));
 
     const file = path.join(DIST, url);
     if (!file.startsWith(DIST + path.sep)) return json(res, { error: 'Not found' }, 404);

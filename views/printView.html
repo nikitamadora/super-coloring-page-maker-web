@@ -3,7 +3,9 @@
   <head>
     <meta charset='utf-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <title>Super Coloring Page Maker!</title>
+    <title>A Drawing | Super Coloring Page Maker!</title>
+    <meta name='gallery-api' content='/api/color/drawings'>
+    <meta name='site-root' content=''>
     <link rel='preconnect' href='https://fonts.googleapis.com'>
     <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
     <link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,600&display=swap'>
@@ -30,7 +32,14 @@
         <div class='canvas'>
           <!-- -=> Beautiful Artwork Renders Here! <=- -->
         </div>
-        <a href='javascript:window.print();' class='btn btn-night'>Print Me!</a>
+        <p id='view-note' role='status'></p>
+        <div class='stack'>
+          <button type='button' class='btn btn-print' id='print-btn'>
+            <svg class='icon' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 9V4h10v5M7 17H5a1.500 1.500 0 0 1-1.500-1.500v-5A1.500 1.500 0 0 1 5 9h14a1.500 1.500 0 0 1 1.500 1.500v5A1.500 1.500 0 0 1 19 17h-2M7 14h10v6H7z'/></svg>
+            <span>Print!</span>
+          </button>
+          <a href='/gallery' class='btn btn-quiet'>Back to the Gallery</a>
+        </div>
       </div>
     </main>
 
