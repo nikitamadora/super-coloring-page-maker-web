@@ -459,31 +459,76 @@
 .fine-print { color: var(--soft); font-size: 0.875rem; }
 .modal-buttons { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); }
 
-/* ------------------------------------ TABLETS: shapes run across the top */
+/* ------------------------------------ TABLETS: the canvas comes first, with the
+   shape picker as a slim bar under it */
 @media (max-width: 1100px) {
   .studio {
     grid-template:
-      'shapes shapes' auto
       'canvas colors' auto
+      'shapes colors' auto
       'actions colors' 1fr
       / minmax(0, 625px) 264px;
   }
 
-  .shapes { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; }
+  .shapes {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 20px;
+  }
+
   .shapes h2 { display: none; }
-  .shape-picker { flex: 1 1 420px; grid-template-columns: repeat(5, 1fr); }
-  .shape-options { flex: 1 1 100%; }
+
+  .shape-picker { flex: 1 1 100%; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .shape-picker legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .shape-picker .shape-option:last-child { grid-column: auto; }
-  .count { flex: 0 1 180px; }
-  #create-btn { flex: 0 0 160px; width: auto; }
+  .shape-option { min-height: 0; padding: 10px 4px; gap: 4px; font-size: 0.8125rem; border-radius: 18px; }
+  .shape-option .icon { width: 22px; height: 22px; }
+
+  .count { display: flex; flex: 1 1 auto; gap: 10px; align-items: center; }
+  .panel .count .question { max-width: 9.5em; font: 500 0.875rem/1.25 var(--font-body); text-align: left; }
+  .count input { width: 72px; height: 42px; }
+
+  .shape-picker { order: 1; }
+  .count { order: 2; }
+  #create-btn { flex: 0 0 auto; order: 2; width: auto; min-height: 44px; padding: 0 32px; font-size: 1rem; }
+
+  /* The extras for a shape sit in one row, between the picker and Create. */
+  .shape-options {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    order: 1;
+    gap: 10px 24px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chips { flex: 1 1 100%; }
+  .chips legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .star-builder {
+    flex: 1 1 100%;
+    grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2px 16px;
+    align-items: center;
+  }
+
+  .star-builder .question { display: none; }
+  .star-builder svg { grid-row: 1 / span 2; width: 64px; height: 64px; }
+
+  /* The right panel keeps its own height instead of stretching past the canvas. */
+  .colors { align-self: start; }
 }
 
 /* ------------------------------------ PHONES: one column */
 @media (max-width: 700px) {
   .studio {
     grid-template:
-      'shapes' auto
       'canvas' auto
+      'shapes' auto
       'colors' auto
       'actions' auto
       / minmax(0, 1fr);
@@ -491,11 +536,9 @@
     padding: 16px;
   }
 
-  .shapes { gap: 16px; }
-  .count { flex-basis: 100%; }
-  .shape-picker { flex-basis: 100%; }
-  #create-btn { flex-basis: 100%; }
-  .shape-option { min-height: 84px; font-size: 0.75rem; }
+  .shapes { padding: 16px; }
+  #create-btn { flex: 1 1 100%; }
+  .shape-option { font-size: 0.75rem; }
   .shape-picker { gap: 6px; }
   #swatches { grid-template-columns: repeat(6, 38px); }
 }
