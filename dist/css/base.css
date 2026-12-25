@@ -203,3 +203,5 @@ a { color: var(--orchid); text-underline-offset: 3px; }
   .sky { background: none; overflow: visible; }
   body { display: block; min-height: 0; }
 }
+
+[hidden] { display: none !important; }
