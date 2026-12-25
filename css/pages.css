@@ -67,6 +67,15 @@
   background-clip: text;
 }
 
+}
+
+/* Select several drawings and delete them together (admin only) */
+.admin-bulk { display: flex; gap: var(--space-xs); justify-content: center; margin-top: var(--space-sm); }
+.gallery-pick { display: inline-flex; flex: 1 1 100%; gap: 6px; align-items: center; justify-content: center; font-size: 0.8125rem; cursor: pointer; }
+.gallery-pick input { width: 18px; height: 18px; accent-color: var(--orchid); }
+.gallery-card.is-picked .gallery-item { outline: 3px solid var(--orchid); outline-offset: 3px; }
+#gallery-delete-selected:disabled { cursor: default; }
+
 @media print {
   .page { padding: 0; }
   .page .btn { display: none; }
@@ -113,4 +122,3 @@
   #view-note,
   .stack,
   .fine-print { display: none; }
-}
