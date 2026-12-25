@@ -1,4 +1,7 @@
-// The panel beside the canvas: colors, fill, pick up, erase, undo, and redo.
+// The panel beside the canvas: colors, fill, pick up, erase, lines, undo, and redo.
+import { createColorPicker } from './color-picker.js';
+import { LINE_COLOR } from './artboard.js';
+
 const PALETTE = [
   '#ff4180', '#ff8fb3', '#ffd0dc', '#b3123f',
   '#ff6b3d', '#ffa552', '#ffd95c', '#fff2b0',
@@ -24,7 +27,6 @@ const crayonCursor = (hex) => {
 
 export const setUpPaintTools = (artboard) => {
   const swatches = document.querySelector('#swatches');
-  const customColor = document.querySelector('#custom-color');
   const currentColor = document.querySelector('#current-color');
   const toolButtons = document.querySelectorAll('[data-tool]');
   const undoButton = document.querySelector('#undo-btn');
@@ -43,7 +45,6 @@ export const setUpPaintTools = (artboard) => {
 
   const chooseColor = (hex) => {
     color = hex;
-    customColor.value = hex;
     currentColor.style.backgroundColor = hex;
     swatches.querySelectorAll('button').forEach((swatch) => swatch.setAttribute('aria-pressed', swatch.value === hex));
     chooseTool('fill');
@@ -60,8 +61,24 @@ export const setUpPaintTools = (artboard) => {
     swatches.appendChild(swatch);
   });
 
-  customColor.addEventListener('input', () => chooseColor(customColor.value));
+  const mixer = createColorPicker(document.querySelector('#custom-color'), chooseColor);
+  swatches.addEventListener('click', () => mixer.set(color));
   toolButtons.forEach((button) => button.addEventListener('click', () => chooseTool(button.dataset.tool)));
+
+  // ------------------------------------------------ Lines
+  const linesToggle = document.querySelector('#lines-toggle');
+  const currentLineColor = document.querySelector('#current-line-color');
+
+  const chooseLineColor = (hex) => {
+    currentLineColor.style.backgroundColor = hex;
+    artboard.colorLines(hex);
+  };
+
+  linesToggle.addEventListener('change', () => artboard.showLines(linesToggle.checked));
+  createColorPicker(document.querySelector('#line-color'), chooseLineColor).set(LINE_COLOR);
+  // A reloaded page can keep the old choice in the switch.
+  artboard.showLines(linesToggle.checked);
+  chooseLineColor(LINE_COLOR);
 
   // ------------------------------------------------ On the canvas
   artboard.element.addEventListener('pointermove', (event) => {
@@ -84,7 +101,7 @@ export const setUpPaintTools = (artboard) => {
   redoButton.addEventListener('click', () => artboard.redo());
   document.addEventListener('keydown', (event) => {
     if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'z') return;
-    if (event.target.matches('input[type=number]')) return;
+    if (event.target.matches('input[type=number], input[type=text]')) return;
     event.preventDefault();
     if (event.shiftKey) artboard.redo();
     else artboard.undo();
@@ -96,4 +113,5 @@ export const setUpPaintTools = (artboard) => {
   };
   artboard.onChange();
   chooseColor(PALETTE[0]);
+  mixer.set(color);
 };
