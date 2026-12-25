@@ -1,4 +1,7 @@
 // The panel beside the canvas: colors, fill, pick up, erase, lines, undo, and redo.
+import { createColorPicker } from './color-picker.js';
+import { LINE_COLOR } from './artboard.js';
+
 const PALETTE = [
   '#ff4180', '#ff8fb3', '#ffd0dc', '#b3123f',
   '#ff6b3d', '#ffa552', '#ffd95c', '#fff2b0',
@@ -7,6 +10,15 @@ const PALETTE = [
   '#8d5cff', '#c3a6ff', '#7439b8', '#3d1a6e',
   '#8a5a3c', '#d9b48f', '#9a9aa5', '#22222a',
 ];
+
+// One crayon in the box, seen from the front with its tip up. It takes the button's color.
+const CRAYON = `<svg viewBox='0 0 36 70' aria-hidden='true'>
+  <path d='M14 4 Q18 -1 22 4 L28 20 H8 Z'/>
+  <rect x='5' y='20' width='26' height='6' rx='2'/>
+  <rect x='3' y='25.5' width='30' height='46' rx='2'/>
+  <path class='wrapper' d='M3.5 33 H32.5 V71 H3.5 Z'/>
+  <path class='bands' d='M3.5 37 H32.5 M3.5 41 H32.5'/>
+</svg>`;
 
 // A crayon in the chosen color. Its tip, at the bottom left, is the point that clicks.
 const crayonCursor = (hex) => {
@@ -24,7 +36,6 @@ const crayonCursor = (hex) => {
 
 export const setUpPaintTools = (artboard) => {
   const swatches = document.querySelector('#swatches');
-  const customColor = document.querySelector('#custom-color');
   const currentColor = document.querySelector('#current-color');
   const toolButtons = document.querySelectorAll('[data-tool]');
   const undoButton = document.querySelector('#undo-btn');
@@ -43,7 +54,6 @@ export const setUpPaintTools = (artboard) => {
 
   const chooseColor = (hex) => {
     color = hex;
-    customColor.value = hex;
     currentColor.style.backgroundColor = hex;
     swatches.querySelectorAll('button').forEach((swatch) => swatch.setAttribute('aria-pressed', swatch.value === hex));
     chooseTool('fill');
@@ -54,30 +64,31 @@ export const setUpPaintTools = (artboard) => {
     swatch.type = 'button';
     swatch.className = 'swatch';
     swatch.value = hex;
-    swatch.style.backgroundColor = hex;
+    swatch.style.color = hex;
+    swatch.innerHTML = CRAYON;
     swatch.setAttribute('aria-label', `Color ${hex}`);
     swatch.addEventListener('click', () => chooseColor(hex));
     swatches.appendChild(swatch);
   });
 
-  customColor.addEventListener('input', () => chooseColor(customColor.value));
+  const mixer = createColorPicker(document.querySelector('#custom-color'), chooseColor);
+  swatches.addEventListener('click', () => mixer.set(color));
   toolButtons.forEach((button) => button.addEventListener('click', () => chooseTool(button.dataset.tool)));
 
   // ------------------------------------------------ Lines
   const linesToggle = document.querySelector('#lines-toggle');
-  const lineColor = document.querySelector('#line-color');
   const currentLineColor = document.querySelector('#current-line-color');
 
-  const chooseLineColor = () => {
-    currentLineColor.style.backgroundColor = lineColor.value;
-    artboard.colorLines(lineColor.value);
+  const chooseLineColor = (hex) => {
+    currentLineColor.style.backgroundColor = hex;
+    artboard.colorLines(hex);
   };
 
   linesToggle.addEventListener('change', () => artboard.showLines(linesToggle.checked));
-  lineColor.addEventListener('input', chooseLineColor);
-  // A reloaded page can keep the old choices in these two controls.
+  createColorPicker(document.querySelector('#line-color'), chooseLineColor).set(LINE_COLOR);
+  // A reloaded page can keep the old choice in the switch.
   artboard.showLines(linesToggle.checked);
-  chooseLineColor();
+  chooseLineColor(LINE_COLOR);
 
   // ------------------------------------------------ On the canvas
   artboard.element.addEventListener('pointermove', (event) => {
@@ -100,7 +111,7 @@ export const setUpPaintTools = (artboard) => {
   redoButton.addEventListener('click', () => artboard.redo());
   document.addEventListener('keydown', (event) => {
     if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'z') return;
-    if (event.target.matches('input[type=number]')) return;
+    if (event.target.matches('input[type=number], input[type=text]')) return;
     event.preventDefault();
     if (event.shiftKey) artboard.redo();
     else artboard.undo();
@@ -112,4 +123,5 @@ export const setUpPaintTools = (artboard) => {
   };
   artboard.onChange();
   chooseColor(PALETTE[0]);
+  mixer.set(color);
 };

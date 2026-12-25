@@ -12,7 +12,7 @@ import path from 'node:path';
 const [, , base, out, fonts] = process.argv;
 const ROOT = import.meta.dirname;
 const SITE = out ? path.resolve(out) : path.join(ROOT, 'site');
-const LIB = ['main.js', 'artboard.js', 'paint-tools.js', 'regions.js', 'popop.js'];
+const LIB = ['main.js', 'artboard.js', 'paint-tools.js', 'color-picker.js', 'regions.js', 'popop.js'];
 const CSS = ['base.css', 'canvas.css', 'maker.css', 'pages.css'];
 const FONTS = ['Fraunces-Variable.ttf', 'Fraunces-OFL.txt', 'DMSans-Variable.ttf', 'DMSans-OFL.txt'];
 const FONTS_CSS = `@font-face { font-family: Fraunces; src: url('../fonts/Fraunces-Variable.ttf'); font-weight: 100 900; font-display: swap; }

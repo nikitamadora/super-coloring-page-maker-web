@@ -71,16 +71,16 @@
         </div>
 
         <!-- --== COLORS ==-- -->
-        <section class='panel colors'>
-          <h2>Colors</h2>
+        <section class='panel colors' aria-label='Colors'>
           <div id='swatches'>
-            <!-- Color Swatches Render Here! -->
+            <!-- A Box of Crayons Renders Here! -->
           </div>
-          <label class='any-color'>
-            <span class='color-dot' id='current-color'></span>
-            <span>Any color</span>
-            <input class='color-input' id='custom-color' type='color'>
-          </label>
+          <div class='color-pick'>
+            <button type='button' class='any-color' id='custom-color'>
+              <span class='color-dot rainbow' id='current-color'></span>
+              <span>Mix your own color</span>
+            </button>
+          </div>
           <div class='tools'>
           <button type='button' class='tool' data-tool='fill'>
             <svg class='icon' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 20l1.2-4.6L15.6 5a1.8 1.8 0 0 1 2.6 0l.8.8a1.8 1.8 0 0 1 0 2.6L8.6 18.8z'/><path d='M13 7.6l3.4 3.4M5.2 15.4l3.4 3.4'/></svg>
@@ -101,11 +101,12 @@
               <span class='track' aria-hidden='true'></span>
               <span>Show lines</span>
             </label>
-            <label class='any-color'>
-              <span class='color-dot' id='current-line-color'></span>
-              <span>Line color</span>
-              <input class='color-input' id='line-color' type='color' value='#000000'>
-            </label>
+            <div class='color-pick opens-up'>
+              <button type='button' class='any-color' id='line-color'>
+                <span class='color-dot' id='current-line-color'></span>
+                <span>Line color</span>
+              </button>
+            </div>
           </div>
         </section>
 
@@ -128,7 +129,7 @@
         Use the controls to add your choice of shapes to the canvas. Once you have a design that you like, you can:
       </p>
       <ul>
-        <li><strong>Pick a color</strong>, then click any space to fill it in</li>
+        <li><strong>Pick a color</strong>, or press <strong>Mix your own color</strong> to make any color you like, then click any space to fill it in</li>
         <li><strong>Create more shapes</strong> to add a new layer of lines on top, and color the new spaces</li>
         <li>Change the <strong>line color</strong>, or switch the lines off to see only your colors</li>
         <li><strong>Print</strong> a real life hard copy to color in</li>

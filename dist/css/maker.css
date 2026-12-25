@@ -2,7 +2,6 @@
 
 .studio {
   --canvas-height: clamp(560px, 100dvh - 270px, 750px);
-  --swatch: clamp(34px, 5dvh, 46px);
   display: grid;
   grid-template:
     'shapes canvas colors' auto
@@ -99,59 +98,216 @@
 
 #create-btn { width: 100%; min-height: 54px; font-size: 1.125rem; }
 
-/* ------------------------------------ COLORS */
+/* ------------------------------------ COLORS: a box of crayons, seen from the front.
+   Each row stands a little lower than the one behind it, so only the tops show. */
 #swatches {
+  --crayon: 36px;
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(4, var(--swatch));
-  gap: 10px;
-  justify-content: space-between;
+  grid-template-columns: repeat(6, var(--crayon));
+  grid-auto-rows: calc(var(--crayon) * 1.2);
+  justify-content: center;
+  padding: 14px 0 calc(var(--crayon) * 0.8);
+}
+
+/* The front of the box. */
+#swatches::after {
+  content: '';
+  position: absolute;
+  right: calc(50% - var(--crayon) * 3 - 10px);
+  bottom: 0;
+  left: calc(50% - var(--crayon) * 3 - 10px);
+  height: calc(var(--crayon) * 1.25);
+  background: var(--wash);
+  border-radius: var(--radius-small);
+  pointer-events: none;
 }
 
 .swatch {
-  width: 100%;
-  aspect-ratio: 1;
+  width: var(--crayon);
+  height: calc(var(--crayon) * 70 / 36);
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
+  background: none;
+  border: 0;
   cursor: pointer;
   transition: transform 0.35s var(--spring);
 }
 
-.swatch:hover { transform: scale(1.14); }
-.swatch[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--white), 0 0 0 4.5px var(--night); }
+.swatch svg {
+  display: block;
+  width: 88%;
+  margin: 0 auto;
+  height: 100%;
+  fill: currentColor;
+  stroke: rgba(29, 30, 34, 0.32);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.swatch .wrapper { fill: rgba(255, 255, 255, 0.3); stroke: none; }
+.swatch .bands { fill: none; }
+
+/* The crayon in use stands up out of the box. */
+.swatch:hover { transform: translateY(-5px); }
+.swatch[aria-pressed='true'] { transform: translateY(-12px); }
+.swatch[aria-pressed='true'] svg { stroke: var(--night); stroke-width: 1.6; }
+
+.color-pick { position: relative; }
 
 .any-color {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
+  width: 100%;
   min-height: 46px;
-  font-size: 1rem;
-  font-weight: 500;
+  padding: 0 var(--space-sm);
+  color: var(--night);
+  font: 500 1rem/1.2 var(--font-body);
+  background: var(--white);
   border: 1.5px solid var(--line-strong);
   border-radius: var(--radius-pill);
+  cursor: pointer;
 }
 
-.any-color:hover { border-color: var(--orchid); }
-.any-color:focus-within { outline: 3px solid var(--orchid); outline-offset: 3px; }
+.any-color:hover,
+.any-color[aria-expanded='true'] { border-color: var(--orchid); }
 
 .color-dot {
+  flex: none;
   width: 26px;
   height: 26px;
   border: 1px solid var(--line);
   border-radius: 50%;
 }
 
-/* The browser's own color box covers the whole label but stays invisible. */
-.color-input {
+/* A rainbow ring says "every color lives here". The middle shows the color in use. */
+.color-dot.rainbow {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  outline: 2px solid var(--white);
+  outline-offset: -6px;
+  box-shadow: 0 0 0 4px inset transparent;
+  background-clip: content-box;
+  padding: 5px;
+  position: relative;
+  isolation: isolate;
+}
+
+.color-dot.rainbow::before {
+  content: '';
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
+  z-index: -1;
+  background: conic-gradient(#ff4180, #ffa552, #ffd95c, #2fa866, #37b8e8, #2f6fed, #8d5cff, #ff4180);
+  border-radius: 50%;
+  -webkit-mask: radial-gradient(circle, transparent 9px, #000 9.5px);
+  mask: radial-gradient(circle, transparent 9px, #000 9.5px);
 }
+
+/* ------------------------------------ THE COLOR MIXER */
+.picker {
+  position: absolute;
+  top: calc(100% + var(--space-xs));
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  background: var(--white);
+  border: 1.5px solid var(--orchid);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lift);
+}
+
+.picker[hidden] { display: none; }
+.opens-up .picker { top: auto; bottom: calc(100% + var(--space-xs)); }
+
+.picker-square {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background:
+    linear-gradient(to top, #000, transparent),
+    linear-gradient(to right, #fff, hsl(var(--hue, 0) 100% 50%));
+  border-radius: var(--radius-small);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.picker-thumb {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--line-strong);
+  pointer-events: none;
+}
+
+.picker-hue {
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.picker-hue::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  background: var(--white);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  -webkit-appearance: none;
+}
+
+.picker-hue::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  background: var(--white);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.picker-hue::-moz-range-track { background: none; }
+
+.picker-fields {
+  display: grid;
+  grid-template-columns: 2.3fr 1fr 1fr 1fr;
+  gap: 5px;
+}
+
+.picker-fields label {
+  display: grid;
+  gap: 2px;
+  color: var(--soft);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.picker-fields input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0;
+  color: var(--night);
+  font: 500 0.8125rem/1 var(--font-body);
+  text-align: center;
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-small);
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.picker-fields input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.picker-done { width: 100%; min-height: 40px; }
 
 .tools {
   display: grid;
@@ -299,7 +455,7 @@
   .shape-picker { flex-basis: 100%; }
   #create-btn { flex-basis: 100%; }
   .shape-option { min-height: 84px; font-size: 0.8125rem; }
-  #swatches { grid-template-columns: repeat(6, 38px); }
+  #swatches { --crayon: 44px; }
 }
 
 @media print {
