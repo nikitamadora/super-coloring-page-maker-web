@@ -11,11 +11,42 @@ const MIN_REGION = 12; // specks smaller than this are treated as part of the li
 
 const isRound = (shape) => shape.type === 'circle' || shape.type === 'oval';
 
-// Squares and circles only use their width.
+// Squares, circles and stars only use their width.
+const ONE_SIZE = ['square', 'circle', 'star'];
 export const shapeSize = (shape) => ({
   w: Number(shape.w),
-  h: Number(shape.type === 'square' || shape.type === 'circle' ? shape.w : shape.h),
+  h: Number(ONE_SIZE.includes(shape.type) ? shape.w : shape.h),
 });
+
+// The corners of a triangle or a star, in canvas pixels. Other shapes have none.
+//   triangle  lean says where the top corner sits along the width: 0 left, 0.5 middle, 1 right
+//   star      points is how many tips; depth is how far in the dips go (small = pointy)
+//   turn      degrees the shape is turned around its middle
+export const shapeCorners = (shape) => {
+  const { w, h } = shapeSize(shape);
+  const cx = shape.x + w / 2;
+  const cy = shape.y + h / 2;
+  let corners;
+  if (shape.type === 'triangle') {
+    const lean = Number(shape.lean ?? 0.5);
+    corners = [[shape.x + lean * w, shape.y], [shape.x + w, shape.y + h], [shape.x, shape.y + h]];
+  } else if (shape.type === 'star') {
+    const points = Number(shape.points ?? 5);
+    const depth = Number(shape.depth ?? 0.45);
+    corners = [];
+    for (let i = 0; i < points * 2; i++) {
+      const radius = (w / 2) * (i % 2 ? depth : 1);
+      const angle = (i * Math.PI) / points - Math.PI / 2;
+      corners.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
+    }
+  } else {
+    return null;
+  }
+  const turn = (Number(shape.turn ?? 0) * Math.PI) / 180;
+  if (!turn) return corners;
+  const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
+  return corners.map(([x, y]) => [cx + (x - cx) * cos - (y - cy) * sin, cy + (x - cx) * sin + (y - cy) * cos]);
+};
 
 const traceLines = (shapes) => {
   const lines = new Uint8Array(WIDTH * HEIGHT);
@@ -35,7 +66,19 @@ const traceLines = (shapes) => {
     const w = Math.round(size.w * SCALE);
     const h = Math.round(size.h * SCALE);
 
-    if (isRound(shape)) {
+    const corners = shapeCorners(shape);
+    if (corners) {
+      // Walk each side in steps under one pixel long, like the round shapes below.
+      corners.forEach(([ax, ay], i) => {
+        const [bx, by] = corners[(i + 1) % corners.length];
+        const steps = Math.ceil(Math.hypot(bx - ax, by - ay) * SCALE * 1.5) + 1;
+        for (let step = 0; step <= steps; step++) {
+          const px = (ax + ((bx - ax) * step) / steps) * SCALE;
+          const py = (ay + ((by - ay) * step) / steps) * SCALE;
+          block(Math.round(px) - 1, Math.round(py) - 1, SCALE, SCALE);
+        }
+      });
+    } else if (isRound(shape)) {
       const rx = w / 2 - SCALE / 2;
       const ry = h / 2 - SCALE / 2;
       // Steps are under one pixel long, so the traced outline never has a gap.
