@@ -9,6 +9,7 @@
 
 .centered { text-align: center; }
 .centered > .btn { margin-top: 32px; }
+.stack { display: grid; gap: 14px; width: min(100%, 420px); margin: 32px auto 0; }
 
 /* ------------------------------------ GALLERY */
 #gallery-grid {
@@ -69,4 +70,47 @@
 @media print {
   .page { padding: 0; }
   .page .btn { display: none; }
+}
+
+/* ------------------------------------ GALLERY: notes, and Kita's own buttons */
+.gallery-card { display: grid; gap: var(--space-xs); width: 206px; }
+.gallery-card .gallery-item { display: block; width: 100%; }
+.gallery-card.is-hidden .gallery-item { opacity: 0.35; }
+
+.gallery-tools { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+
+.mini-btn {
+  padding: 6px 12px;
+  color: var(--night);
+  font: 500 0.8125rem/1.2 var(--font-body);
+  text-decoration: none;
+  background: var(--white);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.mini-btn:hover { border-color: var(--orchid); }
+.mini-btn[data-sure] { color: var(--white); background: var(--orchid); border-color: var(--orchid); }
+.mini-btn:disabled { opacity: 0.5; cursor: wait; }
+
+#gallery-note:empty,
+#view-note:empty { display: none; }
+
+.admin-note {
+  max-width: 640px;
+  margin: var(--gutter) auto 0;
+  padding: var(--space-md);
+  font-size: 1rem;
+  background: var(--orchid-tint);
+  border-radius: var(--radius-card);
+}
+
+.fine-print { margin-top: var(--gutter); color: var(--soft); font-size: 0.875rem; }
+.centered > .btn + .btn { margin-left: var(--space-xs); }
+
+@media print {
+  #view-note,
+  .stack,
+  .fine-print { display: none; }
 }
