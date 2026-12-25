@@ -65,3 +65,4 @@ export const saveDrawing = async (canvasData) => {
 export const hideDrawing = (id, hidden) => ask(`/${encodeURIComponent(id)}`, 'PATCH', { hidden });
 export const replaceDrawing = (id, canvasData) => ask(`/${encodeURIComponent(id)}`, 'PATCH', { canvasData });
 export const deleteDrawing = (id) => ask(`/${encodeURIComponent(id)}`, 'DELETE');
+export const resetLimits = () => ask('/limits', 'DELETE');

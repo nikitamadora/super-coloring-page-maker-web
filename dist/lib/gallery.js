@@ -1,5 +1,5 @@
 import { drawThumbnail } from './artboard.js';
-import { listDrawings, hideDrawing, deleteDrawing, links } from './gallery-api.js';
+import { listDrawings, hideDrawing, deleteDrawing, resetLimits, links } from './gallery-api.js';
 
 const grid = document.querySelector('#gallery-grid');
 const note = document.querySelector('#gallery-note');
@@ -79,6 +79,19 @@ const adminTools = (card, drawing) => {
   tools.append(pick, hideButton, edit, deleteButton);
   return tools;
 };
+
+// Everyone gets their 10 a day back, right now.
+const resetButton = document.querySelector('#gallery-reset-limits');
+resetButton.addEventListener('click', async () => {
+  resetButton.disabled = true;
+  try {
+    await resetLimits();
+    note.textContent = "Done! Everyone can add 10 more drawings today.";
+  } catch (error) {
+    note.textContent = error.message;
+  }
+  resetButton.disabled = false;
+});
 
 // ------------------------------------ SELECT AND DELETE MANY
 const boxes = () => [...grid.querySelectorAll('.gallery-pick input')];
