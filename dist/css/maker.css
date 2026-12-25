@@ -297,7 +297,10 @@
   cursor: pointer;
 }
 
-.tool:hover { border-color: var(--line); }
+.tool:hover:not(:disabled) { border-color: var(--line); }
+.tool:disabled { opacity: 0.4; cursor: default; }
+.tools.edits { grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.tools.edits .tool { font-size: 0.75rem; }
 .tool[aria-pressed='true'] { background: var(--orchid-tint); border-color: var(--orchid); }
 
 /* ------------------------------------ LINES: on or off, and their color */
@@ -366,7 +369,57 @@
   justify-content: center;
 }
 
-.actions .btn:not(.btn-night) { border-color: transparent; }
+.actions { align-items: center; margin-top: var(--space-sm); }
+
+/* Print: the big finish, in Moonlit, with sparkles on hover */
+.btn-print {
+  position: relative;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 64px;
+  padding: 0 44px;
+  color: var(--night);
+  font-size: 1.375rem;
+  background: linear-gradient(120deg, #f69ad0 0%, #cda8f3 52%, #87baf9 100%);
+  border: 0;
+}
+
+.btn-print .icon { width: 28px; height: 28px; }
+
+.sparkles { position: absolute; inset: 0; pointer-events: none; }
+
+.sparkles i {
+  position: absolute;
+  color: #fff;
+  font-style: normal;
+  font-size: 1.125rem;
+  text-shadow: 0 0 6px #fff, 0 0 12px #f9b8de;
+  opacity: 0;
+  transform: scale(0.2);
+}
+
+.sparkles i:nth-child(1) { top: -10px; left: 8%; }
+.sparkles i:nth-child(2) { top: 55%; left: -8px; font-size: 0.875rem; }
+.sparkles i:nth-child(3) { top: -14px; right: 14%; font-size: 1.375rem; }
+.sparkles i:nth-child(4) { bottom: -10px; right: 4%; font-size: 0.875rem; }
+.sparkles i:nth-child(5) { bottom: -14px; left: 30%; }
+
+.btn-print:hover .sparkles i,
+.btn-print:focus-visible .sparkles i { animation: twinkle 1.1s ease-in-out infinite; }
+.sparkles i:nth-child(2) { animation-delay: 0.2s; }
+.sparkles i:nth-child(3) { animation-delay: 0.45s; }
+.sparkles i:nth-child(4) { animation-delay: 0.65s; }
+.sparkles i:nth-child(5) { animation-delay: 0.85s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(40deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-print:hover .sparkles i { animation: none; opacity: 1; transform: none; }
+}
 
 /* ------------------------------------ HELP */
 .popop-modal {

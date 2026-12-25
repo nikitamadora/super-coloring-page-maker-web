@@ -149,6 +149,14 @@ export class Artboard {
     this.onChange();
   }
 
+  // Take every color off and keep the shapes, to try a new palette.
+  clearColors() {
+    if (!this.colors.some(Boolean)) return;
+    this.remember();
+    this.show(this.shapes, null);
+    this.onChange();
+  }
+
   // ------------------------------------------------ Undo and redo
   remember() {
     this.undoStack.push({ shapes: this.shapes, colors: this.colors });
