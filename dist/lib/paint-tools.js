@@ -11,15 +11,6 @@ const PALETTE = [
   '#8a5a3c', '#d9b48f', '#9a9aa5', '#22222a',
 ];
 
-// One crayon in the box, seen from the front with its tip up. It takes the button's color.
-const CRAYON = `<svg viewBox='0 0 36 70' aria-hidden='true'>
-  <path d='M14 4 Q18 -1 22 4 L28 20 H8 Z'/>
-  <rect x='5' y='20' width='26' height='6' rx='2'/>
-  <rect x='3' y='25.5' width='30' height='46' rx='2'/>
-  <path class='wrapper' d='M3.5 33 H32.5 V71 H3.5 Z'/>
-  <path class='bands' d='M3.5 37 H32.5 M3.5 41 H32.5'/>
-</svg>`;
-
 // A crayon in the chosen color. Its tip, at the bottom left, is the point that clicks.
 const crayonCursor = (hex) => {
   const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'>
@@ -64,8 +55,7 @@ export const setUpPaintTools = (artboard) => {
     swatch.type = 'button';
     swatch.className = 'swatch';
     swatch.value = hex;
-    swatch.style.color = hex;
-    swatch.innerHTML = CRAYON;
+    swatch.style.backgroundColor = hex;
     swatch.setAttribute('aria-label', `Color ${hex}`);
     swatch.addEventListener('click', () => chooseColor(hex));
     swatches.appendChild(swatch);

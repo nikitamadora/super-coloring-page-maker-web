@@ -2,6 +2,7 @@
 
 .studio {
   --canvas-height: clamp(560px, 100dvh - 270px, 750px);
+  --swatch: clamp(34px, 5dvh, 46px);
   display: grid;
   grid-template:
     'shapes canvas colors' auto
@@ -98,59 +99,26 @@
 
 #create-btn { width: 100%; min-height: 54px; font-size: 1.125rem; }
 
-/* ------------------------------------ COLORS: a box of crayons, seen from the front.
-   Each row stands a little lower than the one behind it, so only the tops show. */
+/* ------------------------------------ COLORS */
 #swatches {
-  --crayon: 36px;
-  position: relative;
   display: grid;
-  grid-template-columns: repeat(6, var(--crayon));
-  grid-auto-rows: calc(var(--crayon) * 1.2);
-  justify-content: center;
-  padding: 14px 0 calc(var(--crayon) * 0.8);
-}
-
-/* The front of the box. */
-#swatches::after {
-  content: '';
-  position: absolute;
-  right: calc(50% - var(--crayon) * 3 - 10px);
-  bottom: 0;
-  left: calc(50% - var(--crayon) * 3 - 10px);
-  height: calc(var(--crayon) * 1.25);
-  background: var(--wash);
-  border-radius: var(--radius-small);
-  pointer-events: none;
+  grid-template-columns: repeat(4, var(--swatch));
+  gap: 10px;
+  justify-content: space-between;
 }
 
 .swatch {
-  width: var(--crayon);
-  height: calc(var(--crayon) * 70 / 36);
+  width: 100%;
+  aspect-ratio: 1;
   padding: 0;
-  background: none;
-  border: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
   cursor: pointer;
   transition: transform 0.35s var(--spring);
 }
 
-.swatch svg {
-  display: block;
-  width: 88%;
-  margin: 0 auto;
-  height: 100%;
-  fill: currentColor;
-  stroke: rgba(29, 30, 34, 0.32);
-  stroke-width: 1;
-  stroke-linejoin: round;
-}
-
-.swatch .wrapper { fill: rgba(255, 255, 255, 0.3); stroke: none; }
-.swatch .bands { fill: none; }
-
-/* The crayon in use stands up out of the box. */
-.swatch:hover { transform: translateY(-5px); }
-.swatch[aria-pressed='true'] { transform: translateY(-12px); }
-.swatch[aria-pressed='true'] svg { stroke: var(--night); stroke-width: 1.6; }
+.swatch:hover { transform: scale(1.14); }
+.swatch[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--white), 0 0 0 4.5px var(--night); }
 
 .color-pick { position: relative; }
 
@@ -158,12 +126,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-sm);
+  gap: var(--space-xs);
   width: 100%;
-  min-height: 46px;
-  padding: 0 var(--space-sm);
+  min-height: 50px;
+  padding: 6px 4px;
   color: var(--night);
-  font: 500 1rem/1.2 var(--font-body);
+  font: 500 0.9375rem/1.2 var(--font-body);
+  text-align: left;
   background: var(--white);
   border: 1.5px solid var(--line-strong);
   border-radius: var(--radius-pill);
@@ -339,6 +308,8 @@
   border-top: 1.5px solid var(--line);
 }
 
+.panel .lines h2 { font-size: 1.25rem; }
+
 .switch {
   position: relative;
   display: flex;
@@ -455,7 +426,7 @@
   .shape-picker { flex-basis: 100%; }
   #create-btn { flex-basis: 100%; }
   .shape-option { min-height: 84px; font-size: 0.8125rem; }
-  #swatches { --crayon: 44px; }
+  #swatches { grid-template-columns: repeat(6, 38px); }
 }
 
 @media print {
