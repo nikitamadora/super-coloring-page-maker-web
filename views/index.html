@@ -55,7 +55,47 @@
               <svg class='icon' viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='8'/></svg>
               <span>Circles</span>
             </label>
+            <label class='shape-option'>
+              <input id='triangleOpt' type='radio' name='shape' value='triangle'>
+              <svg class='icon' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 4.500L21 19.500H3z'/></svg>
+              <span>Triangles</span>
+            </label>
+            <label class='shape-option'>
+              <input id='starOpt' type='radio' name='shape' value='star'>
+              <svg class='icon' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3l2.600 5.800 6.400.700-4.800 4.300 1.400 6.200L12 16.800 6.400 20l1.400-6.200L3 9.500l6.400-.700z'/></svg>
+              <span>Stars</span>
+            </label>
             </fieldset>
+
+            <div class='shape-options'>
+              <fieldset class='chips' data-for='triangle' hidden>
+                <legend>What kind of triangle?</legend>
+                <label><input type='radio' name='triangle' value='equal' checked><span>Equal sides</span></label>
+                <label><input type='radio' name='triangle' value='right'><span>Right angle</span></label>
+                <label><input type='radio' name='triangle' value='tall'><span>Tall</span></label>
+                <label><input type='radio' name='triangle' value='mixed'><span>Surprise me</span></label>
+              </fieldset>
+
+              <div class='star-builder' data-for='star' hidden>
+                <p class='question'>Build your star!</p>
+                <svg viewBox='0 0 100 100' aria-hidden='true'><polygon id='star-preview' points=''/></svg>
+                <label for='star-points'>Points: <strong id='star-points-value'>5</strong></label>
+                <input id='star-points' type='range' min='3' max='12' value='5'>
+                <label for='star-depth'>Pointiness</label>
+                <input id='star-depth' type='range' min='10' max='75' value='45'>
+              </div>
+
+              <label class='switch'>
+                <input id='same-size' type='checkbox' role='switch'>
+                <span class='track' aria-hidden='true'></span>
+                <span>All the same size</span>
+              </label>
+              <label class='switch' data-for='triangle star' hidden>
+                <input id='tilt' type='checkbox' role='switch' checked>
+                <span class='track' aria-hidden='true'></span>
+                <span>Tilt them every which way</span>
+              </label>
+            </div>
             <button id='create-btn' class='btn btn-wash' type='submit'>Create!</button>
           </form>
         </section>

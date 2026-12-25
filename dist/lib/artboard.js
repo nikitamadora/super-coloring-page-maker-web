@@ -1,5 +1,5 @@
 // Draws the picture: color at the bottom, lines on top.
-import { SCALE, WIDTH, HEIGHT, shapeSize, findRegions, carryColors, packArtwork, unpackArtwork, applyFills } from './regions.js';
+import { SCALE, WIDTH, HEIGHT, shapeSize, shapeCorners, findRegions, carryColors, packArtwork, unpackArtwork, applyFills } from './regions.js';
 
 const HISTORY_LIMIT = 200;
 export const LINE_COLOR = '#000000';
@@ -9,12 +9,17 @@ const toRGB = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const drawLines = (ctx, shapes, scale, color = LINE_COLOR) => {
   ctx.strokeStyle = color;
   ctx.lineWidth = SCALE;
+  ctx.lineJoin = 'round';
   const inset = SCALE / 2;
   for (const shape of shapes) {
     const { w, h } = shapeSize(shape);
     const [x, y, width, height] = [shape.x, shape.y, w, h].map((n) => n * scale);
+    const corners = shapeCorners(shape);
     ctx.beginPath();
-    if (shape.type === 'circle' || shape.type === 'oval') {
+    if (corners) {
+      corners.forEach(([cx, cy], i) => ctx[i ? 'lineTo' : 'moveTo'](cx * scale, cy * scale));
+      ctx.closePath();
+    } else if (shape.type === 'circle' || shape.type === 'oval') {
       ctx.ellipse(x + width / 2, y + height / 2, Math.max(0, width / 2 - inset), Math.max(0, height / 2 - inset), 0, 0, 2 * Math.PI);
     } else {
       ctx.rect(x + inset, y + inset, Math.max(0, width - SCALE), Math.max(0, height - SCALE));
