@@ -523,14 +523,15 @@
   .colors { align-self: start; }
 }
 
-/* ------------------------------------ PHONES: one column */
+/* ------------------------------------ PHONES: one column, with the colors right
+   under the canvas and the shape picker last */
 @media (max-width: 700px) {
   .studio {
     grid-template:
       'canvas' auto
-      'shapes' auto
       'colors' auto
       'actions' auto
+      'shapes' auto
       / minmax(0, 1fr);
     gap: 16px;
     padding: 16px;
@@ -541,6 +542,9 @@
   .shape-option { font-size: 0.75rem; }
   .shape-picker { gap: 6px; }
   #swatches { grid-template-columns: repeat(6, 38px); }
+
+  /* Undo and friends sit right under the canvas, where a thumb finds them. */
+  .colors .tools.edits { order: -1; margin: 0; padding: 0 0 var(--space-sm); border-bottom: 1px solid var(--line); }
 }
 
 @media print {
