@@ -530,8 +530,8 @@
     grid-template:
       'canvas' auto
       'colors' auto
-      'actions' auto
       'shapes' auto
+      'actions' auto
       / minmax(0, 1fr);
     gap: 16px;
     padding: 16px;
