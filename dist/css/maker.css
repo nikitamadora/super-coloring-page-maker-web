@@ -389,6 +389,12 @@
 .star-builder polygon { fill: var(--orchid-tint); stroke: var(--night); stroke-width: 2; stroke-linejoin: round; }
 .star-builder input[type='range'] { width: 100%; max-width: 220px; accent-color: var(--orchid); }
 
+/* ------------------------------------ FOLDING (phones only)
+   On wider screens the wrappers vanish and the toggles hide, so nothing changes there. */
+.palette,
+.toolbar { display: contents; }
+.fold-toggle { display: none; }
+
 /* ------------------------------------ UNDER THE CANVAS */
 /* One column, exactly as wide as the canvas: Print, then the quieter Gallery. */
 .actions {
@@ -523,28 +529,112 @@
   .colors { align-self: start; }
 }
 
-/* ------------------------------------ PHONES: one column, with the colors right
-   under the canvas and the shape picker last */
+/* ------------------------------------ PHONES: one step at a time.
+   Create shapes folds away once it has been used, the canvas follows, then a slim
+   bar with Undo, Redo, and the rest of the tools, then the colors. Nothing sits on
+   the canvas. */
 @media (max-width: 700px) {
   .studio {
     grid-template:
+      'shapes' auto
       'canvas' auto
       'colors' auto
       'actions' auto
-      'shapes' auto
       / minmax(0, 1fr);
-    gap: 16px;
-    padding: 16px;
+    gap: 20px;
+    padding: 20px 16px 28px;
   }
 
-  .shapes { padding: 16px; }
-  #create-btn { flex: 1 1 100%; }
-  .shape-option { font-size: 0.75rem; }
-  .shape-picker { gap: 6px; }
-  #swatches { grid-template-columns: repeat(6, 38px); }
+  .panel { border-radius: 32px; }
 
-  /* Undo and friends sit right under the canvas, where a thumb finds them. */
-  .colors .tools.edits { order: -1; margin: 0; padding: 0 0 var(--space-sm); border-bottom: 1px solid var(--line); }
+  /* The toggle: words on the left, a chevron on the right that turns as it opens. */
+  .fold-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 4px;
+    color: #5b5cc8;
+    font: 600 1.125rem/1.2 var(--font-body);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .chevron {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #7a52c6;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.25s var(--spring);
+  }
+
+  .fold-toggle[aria-expanded='true'] .chevron { transform: rotate(90deg); }
+
+  /* ---- Step one: Create shapes */
+  .shapes { gap: 22px 14px; padding: 14px 22px 24px; }
+  .shapes.is-folded { padding-bottom: 14px; }
+  .shapes.is-folded form { display: none; }
+  #shapes-toggle { flex: 1 1 100%; order: 0; }
+
+  .shape-picker { gap: 8px; }
+  .shape-option { padding: 14px 2px 12px; font-size: 0.75rem; }
+  .shape-options { gap: 14px 24px; }
+  .count { flex: 1 1 100%; justify-content: center; gap: 14px; }
+  .panel .count .question { max-width: none; font-size: 0.9375rem; }
+  #create-btn { flex: 1 1 100%; min-height: 54px; }
+
+  /* ---- The colors panel splits into two cards: the tool bar, then the colors. */
+  .colors { gap: 20px; padding: 0; background: none; border-radius: 0; }
+
+  .palette,
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--white);
+    border-radius: 32px;
+  }
+
+  .palette { flex-direction: column; gap: 22px; padding: 26px 22px; }
+  .palette h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #swatches { grid-template-columns: repeat(6, 38px); gap: 14px 10px; }
+
+  .toolbar { order: -1; align-items: center; gap: 12px; padding: 14px 18px; }
+  .toolbar .tools { display: contents; }
+
+  /* Always showing: Undo and Redo on the left, the Tools toggle on the right. */
+  #undo-btn,
+  #redo-btn {
+    order: 1;
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 0.875rem;
+    border-color: var(--line);
+    border-radius: 30px;
+  }
+
+  #tools-toggle { order: 2; margin-left: auto; padding: 0 6px 0 12px; }
+
+  /* Everything else waits behind Tools. */
+  .toolbar::after { content: ''; flex: 1 1 100%; order: 3; height: 0; margin-top: -12px; }
+  .toolbar [data-tool] { flex: 1 1 28%; order: 4; padding: 14px 2px 12px; }
+  #clear-colors-btn,
+  #clear-button { flex: 1 1 40%; order: 5; padding: 14px 2px 12px; font-size: 0.875rem; }
+  .toolbar .lines { flex: 1 1 100%; order: 6; gap: 16px; margin-top: 6px; padding: 20px 4px 10px; }
+
+  .toolbar:not(.is-open)::after,
+  .toolbar:not(.is-open) [data-tool],
+  .toolbar:not(.is-open) #clear-colors-btn,
+  .toolbar:not(.is-open) #clear-button,
+  .toolbar:not(.is-open) .lines { display: none; }
 }
 
 @media print {
