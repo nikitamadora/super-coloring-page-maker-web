@@ -530,7 +530,7 @@
 }
 
 /* ------------------------------------ PHONES: one step at a time.
-   Create shapes folds away once it has been used, the canvas follows, then a slim
+   Add Shapes folds when its bar is tapped, the canvas follows, then a slim
    bar with Undo, Redo, and the rest of the tools, then the colors. Nothing sits on
    the canvas. */
 @media (max-width: 700px) {
@@ -576,7 +576,7 @@
 
   .fold-toggle[aria-expanded='true'] .chevron { transform: rotate(90deg); }
 
-  /* ---- Step one: Create shapes */
+  /* ---- Step one: Add Shapes */
   .shapes { gap: 22px 14px; padding: 14px 22px 24px; }
   .shapes.is-folded { padding-bottom: 14px; }
   .shapes.is-folded form { display: none; }
