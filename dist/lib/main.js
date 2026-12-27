@@ -90,15 +90,13 @@ const createCanvas = (e) => {
     newShapes.push(shape);
   }
   artboard.addShapes(newShapes);
-  if (onPhone.matches) foldShapes(true); // step one is done, so it steps aside
 };
 
 canvasForm.addEventListener('submit', createCanvas);
 
 // ------------------------------------------- Folding, on phones
-// Create shapes folds away after Create!, and the extra tools wait behind Tools.
+// Add Shapes folds only when its own bar is tapped, and the extra tools wait behind Tools.
 // On wider screens the toggles are hidden and none of this shows.
-const onPhone = window.matchMedia('(max-width: 700px)');
 const shapesPanel = document.querySelector('.shapes');
 const shapesToggle = document.querySelector('#shapes-toggle');
 const toolbar = document.querySelector('#toolbar');
