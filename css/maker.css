@@ -389,6 +389,18 @@
 .star-builder polygon { fill: var(--orchid-tint); stroke: var(--night); stroke-width: 2; stroke-linejoin: round; }
 .star-builder input[type='range'] { width: 100%; max-width: 220px; accent-color: var(--orchid); }
 
+/* The rainbow on the fold chevrons spins by turning the gradient's starting angle,
+   so the chevron itself stays put. */
+@property --rainbow-turn {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes rainbow-spin {
+  to { --rainbow-turn: 360deg; }
+}
+
 /* ------------------------------------ FOLDING (phones only)
    On wider screens the wrappers vanish and the toggles hide, so nothing changes there. */
 .palette,
@@ -437,6 +449,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .btn-print:hover .sparkles i { animation: none; opacity: 1; transform: none; }
+  .chevron { animation: none !important; }
 }
 
 /* ------------------------------------ HELP */
@@ -562,7 +575,7 @@
     cursor: pointer;
   }
 
-  /* A Moonlit badge, so the chevron is easy to spot. The whole badge turns. */
+  /* A spinning rainbow ring, so the chevron is impossible to miss. */
   .chevron {
     flex: none;
     box-sizing: border-box;
@@ -572,8 +585,11 @@
     fill: none;
     stroke: #4a3fb5;
     stroke-width: 3;
-    background: linear-gradient(120deg, #f69ad0, #cda8f3 52%, #87baf9);
+    background:
+      radial-gradient(circle, var(--white) 57%, transparent 59%),
+      conic-gradient(from var(--rainbow-turn), #ff4180, #ffa552, #ffd95c, #2fa866, #37b8e8, #2f6fed, #8d5cff, #ff4180);
     border-radius: 50%;
+    animation: rainbow-spin 2.4s linear infinite;
     stroke-linecap: round;
     stroke-linejoin: round;
     transition: transform 0.25s var(--spring);
