@@ -32,6 +32,10 @@
         <!-- --== SHAPES ==-- -->
         <section class='panel shapes'>
           <h2>Shapes</h2>
+          <button type='button' class='fold-toggle' id='shapes-toggle' aria-expanded='true' aria-controls='canvas-form'>
+            <span>Create Shapes</span>
+            <svg class='chevron' viewBox='0 0 24 24' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg>
+          </button>
           <form id='canvas-form'>
             <div class='count'>
               <label class='question' for='num-shapes'>How many shapes would you like?</label>
@@ -106,6 +110,7 @@
 
         <!-- --== COLORS ==-- -->
         <section class='panel colors'>
+          <div class='palette'>
           <h2>Choose a color</h2>
           <div id='swatches'>
             <!-- Color Swatches Render Here! -->
@@ -116,6 +121,8 @@
               <span>Mix your own fill color</span>
             </button>
           </div>
+          </div>
+          <div class='toolbar' id='toolbar'>
           <div class='tools'>
           <button type='button' class='tool' data-tool='fill'>
             <svg class='icon' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 20l1.2-4.6L15.6 5a1.8 1.8 0 0 1 2.6 0l.8.8a1.8 1.8 0 0 1 0 2.6L8.6 18.8z'/><path d='M13 7.6l3.4 3.4M5.2 15.4l3.4 3.4'/></svg>
@@ -148,6 +155,10 @@
             <span>Clear canvas</span>
           </button>
           </div>
+          <button type='button' class='fold-toggle tools-toggle' id='tools-toggle' aria-expanded='false' aria-controls='toolbar'>
+            <span>Tools</span>
+            <svg class='chevron' viewBox='0 0 24 24' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg>
+          </button>
           <div class='lines'>
             <h2>Lines</h2>
             <label class='switch'>
@@ -161,6 +172,7 @@
                 <span>Mix your own line color</span>
               </button>
             </div>
+          </div>
           </div>
         </section>
 
